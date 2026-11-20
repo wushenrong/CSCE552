@@ -6,9 +6,10 @@ const MAX_HEALTH = 100
 const FALL_DAMAGE_THRESHOLD = -20
 
 @export var speed = 5.0
-@export var jump_velocity = 4.5
+@export var jump_velocity = 5.0
 @export var health = MAX_HEALTH
 
+# TODO: Move this and FOV to settings
 var mouse_sensitivity = 0.003
 
 var previous_velocity = Vector3.ZERO
