@@ -1,13 +1,15 @@
 extends CharacterBody3D
 
+signal died
+
+const MAX_HEALTH = 100
 
 @export var speed = 5.0
-@export var jump_velocity = 5.0
+@export var jump_velocity = 4.5
+@export var health = MAX_HEALTH
 
-
-# TODO: Move this and FOV to settings
+var should_regenerate_health = true
 var mouse_sensitivity = 0.003
-
 
 @onready var head: Node3D = $Head
 
@@ -45,3 +47,27 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed)
 
 	move_and_slide()
+
+
+func respawn(pos):
+	position = pos
+	health = MAX_HEALTH
+
+
+func damage(hit_points):
+	should_regenerate_health = false
+	health -= hit_points
+
+	if health <= 0:
+		died.emit()
+		return
+
+	$RegenerationTimer.start()
+
+
+func regenerate_health():
+	health += clampi(health + 1, 0, MAX_HEALTH)
+
+
+func _on_regeneration_timer_timeout() -> void:
+	should_regenerate_health = true
