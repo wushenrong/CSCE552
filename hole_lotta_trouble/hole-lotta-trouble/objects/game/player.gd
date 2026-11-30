@@ -3,13 +3,16 @@ extends CharacterBody3D
 signal died
 
 const MAX_HEALTH = 100
+const FALL_DAMAGE_THRESHOLD = -10
 
 @export var speed = 5.0
 @export var jump_velocity = 4.5
 @export var health = MAX_HEALTH
 
-var should_regenerate_health = true
 var mouse_sensitivity = 0.003
+
+var previous_velocity = Vector3.ZERO
+var should_regenerate_health = true
 
 @onready var head: Node3D = $Head
 
@@ -31,6 +34,9 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	elif previous_velocity.y < FALL_DAMAGE_THRESHOLD:
+		# TODO: Proportionate Fall Damage
+		damage(10)
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -47,6 +53,8 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed)
 
 	move_and_slide()
+
+	previous_velocity = velocity
 
 
 func respawn(pos):
