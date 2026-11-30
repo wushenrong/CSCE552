@@ -1,14 +1,17 @@
 class_name Tool
-extends Node3D
+extends StaticBody3D
 
 
-func use() -> void:
-	pass
+@export var animation_name: String
 
 
-func enable_collision():
-	pass
+func use(animation_player: AnimationPlayer) -> void:
+	if animation_name and animation_player.has_animation(animation_name):
+		if not animation_player.animation_finished.is_connected(_on_animation_finished):
+			animation_player.animation_finished.connect(_on_animation_finished.bind())
+
+		animation_player.play(animation_name)
 
 
-func disable_collision():
+func _on_animation_finished(_anim_name: String):
 	pass

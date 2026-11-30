@@ -1,19 +1,11 @@
 extends Tool
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+func use(animation_player: AnimationPlayer) -> void:
+	$CollisionPolygon3D.set_deferred("disabled", false)
+
+	super(animation_player)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func disable_collision():
-	$CollisionPolygon3D.disabled = true
-
-
-func enable_collision():
-	$CollisionPolygon3D.disabled = false
+func _on_animation_finished(_anim_name: String):
+	$CollisionPolygon3D.set_deferred("disabled", true)

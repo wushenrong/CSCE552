@@ -6,7 +6,7 @@ extends CharacterBody3D
 
 
 # TODO: Move this and FOV to settings
-@export var mouse_sensitivity = 0.003
+var mouse_sensitivity = 0.003
 
 
 @onready var head: Node3D = $Head
@@ -23,10 +23,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 
 		head.rotation.x = clamp(head.rotation.x, -PI / 2, PI / 2)
-
-	if event.is_action_pressed("use_item"):
-		# TODO: Use Item When Held
-		pass
 
 
 func _physics_process(delta: float) -> void:
