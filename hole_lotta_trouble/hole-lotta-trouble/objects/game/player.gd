@@ -3,7 +3,7 @@ extends CharacterBody3D
 signal died
 
 const MAX_HEALTH = 100
-const FALL_DAMAGE_THRESHOLD = -10
+const FALL_DAMAGE_THRESHOLD = -20
 
 @export var speed = 5.0
 @export var jump_velocity = 4.5
