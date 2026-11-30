@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://jsui30pmpv66"]
 
 [ext_resource type="PackedScene" uid="uid://vmjolmyc6kpd" path="res://objects/game/hazards/explosive_barrel.tscn" id="2_r8gai"]
+[ext_resource type="Script" uid="uid://bralbs1gya0x5" path="res://objects/game/terrain.gd" id="2_yjdq3"]
 [ext_resource type="Script" uid="uid://c8behk1sfsnmh" path="res://objects/game/cavespace.gd" id="4_w6mcu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hne68"]
@@ -105,16 +106,17 @@ visible = false
 mesh = SubResource("ArrayMesh_ddukl")
 script = ExtResource("4_w6mcu")
 
-[node name="Terrain" type="MeshInstance3D" parent="world_terrain" unique_id=1831005871]
+[node name="Terrain" type="MeshInstance3D" parent="world_terrain" unique_id=1831005871 groups=["diggable_terrain"]]
 transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_r8gai")
 mesh = SubResource("ArrayMesh_nnoge")
+script = ExtResource("2_yjdq3")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="world_terrain/Terrain" unique_id=1190195250]
+[node name="Terrain StaticBody3D" type="StaticBody3D" parent="world_terrain/Terrain" unique_id=1190195250 groups=["diggable_terrain"]]
 collision_layer = 2
 collision_mask = 3
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="world_terrain/Terrain/StaticBody3D" unique_id=66888407]
+[node name="Terrain CollisionShape3D" type="CollisionShape3D" parent="world_terrain/Terrain/Terrain StaticBody3D" unique_id=66888407 groups=["diggable_terrain"]]
 shape = SubResource("ConcavePolygonShape3D_r8gai")
 
 [node name="ExplosiveBarrel" parent="." unique_id=638839262 instance=ExtResource("2_r8gai")]
