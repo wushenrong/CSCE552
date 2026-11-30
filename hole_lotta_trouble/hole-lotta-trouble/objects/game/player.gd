@@ -70,12 +70,15 @@ func damage(hit_points):
 		died.emit()
 		return
 
-	$RegenerationTimer.start()
+	$RegenerationWaitTimer.start()
 
 
 func regenerate_health():
-	health += clampi(health + 1, 0, MAX_HEALTH)
+	while should_regenerate_health and health < MAX_HEALTH:
+		health += 1
+		await get_tree().create_timer(1.0).timeout
 
 
-func _on_regeneration_timer_timeout() -> void:
+func _on_regeneration_wait_timer_timeout() -> void:
 	should_regenerate_health = true
+	regenerate_health()

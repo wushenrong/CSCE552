@@ -186,7 +186,8 @@ visible = false
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=112149706]
 libraries/ = SubResource("AnimationLibrary_emep4")
 
-[node name="RegenerationTimer" type="Timer" parent="." unique_id=916217034]
+[node name="RegenerationWaitTimer" type="Timer" parent="." unique_id=916217034]
 wait_time = 5.0
+one_shot = true
 
-[connection signal="timeout" from="RegenerationTimer" to="." method="_on_regeneration_timer_timeout"]
+[connection signal="timeout" from="RegenerationWaitTimer" to="." method="_on_regeneration_wait_timer_timeout"]
