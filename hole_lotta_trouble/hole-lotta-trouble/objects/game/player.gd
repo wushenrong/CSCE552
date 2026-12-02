@@ -53,9 +53,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		velocity.z = move_toward(velocity.z, 0, speed)
 
-	move_and_slide()
-
 	previous_velocity = velocity
+
+	move_and_slide()
 
 
 func respawn(pos):
