@@ -11,12 +11,12 @@ func explode():
 		var impulse_direction = (node.position - position).normalized()
 
 		if node is RigidBody3D:
-			node.apply_impulse(impulse_direction * 50)
+			node.apply_impulse(impulse_direction * 20)
 
 		if node is CharacterBody3D:
 			# TODO: Impulse is not consistent
 			node.damage(20)
-			node.velocity += impulse_direction * 50
+			node.velocity += impulse_direction * 20
 
 	queue_free()
 
