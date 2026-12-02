@@ -3,9 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://8edtumccifp8" path="res://assets/models/shovel.gltf" id="1_0n4to"]
 [ext_resource type="Script" uid="uid://cjhcymjrj5gb1" path="res://objects/game/tools/shovel.gd" id="1_cuvlb"]
 
-[node name="Shovel" type="StaticBody3D" unique_id=417524692]
+[node name="Shovel" type="AnimatableBody3D" unique_id=1725980113]
 collision_layer = 4
 collision_mask = 10
+sync_to_physics = false
 script = ExtResource("1_cuvlb")
 
 [node name="SovelModel" parent="." unique_id=340649916 instance=ExtResource("1_0n4to")]

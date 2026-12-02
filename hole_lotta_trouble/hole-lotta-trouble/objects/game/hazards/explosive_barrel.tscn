@@ -8,7 +8,7 @@ height = 1.5182476
 radius = 0.6611328
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_l3sc4"]
-radius = 5.0
+radius = 2.0
 
 [node name="ExplosiveBarrel" type="RigidBody3D" unique_id=1117228516]
 collision_layer = 8

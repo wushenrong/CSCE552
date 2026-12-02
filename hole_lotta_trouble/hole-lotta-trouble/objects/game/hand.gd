@@ -2,18 +2,15 @@ extends Node3D
 
 @export var animation_player: AnimationPlayer
 
+var tools: Array[Tool] = []
 var current_tool_index: int = 0
-
-@onready var tools = get_children() as Array[Tool]
 
 
 func _ready() -> void:
 	for child in get_children():
 		if child is Tool:
+			child.hide()
 			tools.append(child)
-
-	for tool in tools:
-		tool.hide()
 
 	if tools.size() > 0:
 		tools[current_tool_index].show()
