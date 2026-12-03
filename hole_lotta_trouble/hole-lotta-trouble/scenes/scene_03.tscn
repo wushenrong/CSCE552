@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://0x2kahwaocan" path="res://objects/game/player.tscn" id="1_nhmps"]
 [ext_resource type="PackedScene" uid="uid://jsui30pmpv66" path="res://objects/game/world.tscn" id="2_lkbgj"]
 [ext_resource type="PackedScene" uid="uid://b7o42i4t8yae3" path="res://scenes/scene_04.tscn" id="3_ydii0"]
-[ext_resource type="PackedScene" uid="uid://vmjolmyc6kpd" path="res://objects/game/hazards/explosive_barrel.tscn" id="4_ydii0"]
+[ext_resource type="PackedScene" uid="uid://cdnjbcgh8njht" path="res://objects/gui/hud.tscn" id="4_i32yi"]
 [ext_resource type="PackedScene" uid="uid://fy0pnymke0mq" path="res://scenes/scene_05.tscn" id="6_i32yi"]
 
 [node name="GameWorld" type="Node3D" unique_id=492706145]
@@ -15,6 +15,8 @@ script = ExtResource("1_lkbgj")
 [node name="Player" parent="." unique_id=33879716 instance=ExtResource("1_nhmps")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 35, 0)
 
+[node name="HUD" parent="." unique_id=2063488134 instance=ExtResource("4_i32yi")]
+
 [node name="DiedMessage" parent="." unique_id=334162757 instance=ExtResource("6_i32yi")]
 visible = false
 
@@ -22,4 +24,6 @@ visible = false
 visible = false
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]
-[connection signal="respawn" from="DiedMessage" to="." method="_on_died_message_respawn"]
+[connection signal="health_changed" from="Player" to="HUD" method="set_health_label"]
+[connection signal="tool_changed" from="Player" to="HUD" method="set_tool_label"]
+[connection signal="respawned" from="DiedMessage" to="." method="_on_died_message_respawned"]

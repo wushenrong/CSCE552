@@ -153,6 +153,7 @@ light_energy = 0.7
 omni_range = 10.0
 
 [node name="Hand" type="Node3D" parent="Head/Camera3D" unique_id=1095034024 node_paths=PackedStringArray("animation_player")]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.514, -0.249)
 script = ExtResource("2_5p535")
 animation_player = NodePath("../../../AnimationPlayer")

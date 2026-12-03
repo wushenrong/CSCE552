@@ -2,6 +2,8 @@ extends Node3D
 
 @export var animation_player: AnimationPlayer
 
+var tool_changed: Signal
+
 var tools: Array[Tool] = []
 var current_tool_index: int = 0
 
@@ -14,6 +16,7 @@ func _ready() -> void:
 
 	if tools.size() > 0:
 		tools[current_tool_index].show()
+		tool_changed.emit(tools[current_tool_index].name)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -28,7 +31,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		tools[current_tool_index].show()
 
-		print("Switched to: ", tools[current_tool_index].name)
+		tool_changed.emit(tools[current_tool_index].name)
 
 	# Use the currently equipped item
 	elif event.is_action_pressed("use_item"):

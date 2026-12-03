@@ -1,6 +1,8 @@
 extends CharacterBody3D
 
 signal died
+signal health_changed(health: int)
+signal tool_changed(tool_name: String)
 
 const MAX_HEALTH = 100
 const FALL_DAMAGE_THRESHOLD = -20
@@ -20,6 +22,7 @@ var should_regenerate_health = true
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	%Hand.tool_changed = tool_changed
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -58,14 +61,16 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-func respawn(pos):
+func respawn(pos: Vector3):
 	position = pos
 	health = MAX_HEALTH
+	health_changed.emit(health)
 
 
 func damage(hit_points):
 	should_regenerate_health = false
-	health -= hit_points
+	health = clampi(health - hit_points, 0, MAX_HEALTH)
+	health_changed.emit(health)
 
 	if health <= 0:
 		died.emit()
@@ -77,6 +82,7 @@ func damage(hit_points):
 func regenerate_health():
 	while should_regenerate_health and health < MAX_HEALTH:
 		health += 1
+		health_changed.emit(health)
 		await get_tree().create_timer(1.0).timeout
 
 

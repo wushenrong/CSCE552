@@ -9,6 +9,10 @@ signal deposit_requested(origin: Vector3, target: Vector3)
 @onready var nozzle_tip: Marker3D = $NozzleTip
 
 
+func _ready() -> void:
+	name = "Fill Nozzle"
+
+
 func use(animation_player: AnimationPlayer) -> void:
 	print("1. Nozzle use started")
 
