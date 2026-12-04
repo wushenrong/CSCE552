@@ -4,6 +4,8 @@ extends Tool
 
 
 func use(animation_player: AnimationPlayer) -> void:
+	super(animation_player)
+
 	if not light.visible:
 		light.show()
 		$FlashlightSFX/FlashlightOn.play()
