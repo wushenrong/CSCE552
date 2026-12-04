@@ -1,6 +1,18 @@
 extends Hazard
 
+const MINIMUM_IMPULSE_SQUARED = 16
+
 @onready var explosion_radius: Area3D = $ExplosionRadius
+
+var previous_linear_velocity: Vector3
+var previous_angular_velocity: Vector3
+var previous_position: Vector3
+
+
+func _physics_process(_delta: float) -> void:
+	previous_linear_velocity = linear_velocity
+	previous_angular_velocity = angular_velocity
+	previous_position = position
 
 
 func explode():
@@ -18,20 +30,34 @@ func explode():
 				node.set_to_explode()
 
 		if node is CharacterBody3D:
-			# TODO: Impulse is not consistent
-			node.damage(20)
-			node.velocity += impulse_direction * 20
+			# TODO: Impulse is not accurate
+			if node.has_method("damage"):
+				node.damage(20)
+
+			node.velocity += impulse_direction * 50
 
 	queue_free()
 
 
 func set_to_explode():
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(1.0).timeout
 	explode()
 
 
 func _on_body_entered(body: Node) -> void:
-	if body is Tool:
-		explode()
+	# https://github.com/godotengine/godot-proposals/issues/487#issuecomment-2926362304
+	var state = PhysicsServer3D.body_get_direct_state(get_rid())
 
-	# TODO: Check if body is world and should explode with enough force
+	for i in state.get_contact_count():
+		var contact_point = state.get_contact_collider_position(i)
+
+		var current_point_velocity = HazardUtilities.get_point_velocity(contact_point, linear_velocity, angular_velocity, position)
+
+		var previous_point_velocity = HazardUtilities.get_point_velocity(contact_point, previous_linear_velocity, previous_angular_velocity, previous_position)
+
+		var impulse = current_point_velocity - previous_point_velocity
+
+		print(impulse.length_squared())
+		if body is Tool and impulse.length_squared() > MINIMUM_IMPULSE_SQUARED:
+			explode()
+			break
