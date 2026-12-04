@@ -65,6 +65,34 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector3(0, -3.1415925, 0)]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Head/Camera3D/Hand/Flashlight:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rdpqn"]
+resource_name = "light"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D/Hand/Flashlight:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(0.1, 0.1, 0.1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.2, 0), Vector3(0, 0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_k3wig"]
 resource_name = "mine"
@@ -125,6 +153,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_emep4"]
 _data = {
 &"RESET": SubResource("Animation_emep4"),
+&"light": SubResource("Animation_rdpqn"),
 &"mine": SubResource("Animation_k3wig"),
 &"shove": SubResource("Animation_q6njv")
 }
@@ -166,7 +195,7 @@ player_body = NodePath("../../../..")
 
 [node name="Flashlight" parent="Head/Camera3D/Hand" unique_id=1005849173 instance=ExtResource("4_410g5")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-visible = false
+animation_name = "light"
 
 [node name="Shovel" parent="Head/Camera3D/Hand" unique_id=457291985 instance=ExtResource("7_k3wig")]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -0.2, -0.2, 0)
