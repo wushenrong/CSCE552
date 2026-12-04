@@ -76,10 +76,10 @@ tracks/0/path = NodePath("Head/Camera3D/Hand/Pickaxe:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.19999999, 0.7, 1.2),
-"transitions": PackedFloat32Array(1, 1.8660661, 0.45062512, 1.7411011),
+"times": PackedFloat32Array(0, 0.23333333, 0.76666665, 1.2),
+"transitions": PackedFloat32Array(1, 1.8660661, 0.4, 3),
 "update": 0,
-"values": [Vector3(-0.2, -0.2, 0), Vector3(-0.2, 0.3, 0.1), Vector3(-0.2, -0.4, -0.4), Vector3(-0.2, -0.2, 0)]
+"values": [Vector3(-0.2, -0.2, 0), Vector3(-0.2, 0.3, 0.1), Vector3(-0.2, -0.5, -0.4), Vector3(-0.2, -0.2, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -88,10 +88,10 @@ tracks/1/path = NodePath("Head/Camera3D/Hand/Pickaxe:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.35, 0.8, 1.2),
-"transitions": PackedFloat32Array(1, 4.756827, 0.46651638, 2.6390162),
+"times": PackedFloat32Array(0, 0.35, 0.76666665, 1.2),
+"transitions": PackedFloat32Array(1, 4.756827, 0.4, 3),
 "update": 0,
-"values": [Vector3(0, 1.5707964, 0), Vector3(0, 1.5707964, 0.17453292), Vector3(0, 1.5707964, -1.5707964), Vector3(0, 1.5707964, 0)]
+"values": [Vector3(0, 1.5707964, 0), Vector3(0, 1.5707964, 0.17453292), Vector3(0, 1.7453293, -1.5707964), Vector3(0, 1.5707964, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_q6njv"]
@@ -105,7 +105,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.23333333, 0.56666666, 0.8333333, 1, 1.2),
-"transitions": PackedFloat32Array(1, 1.6245039, 0.20306315, 1.4640859, 1, 1),
+"transitions": PackedFloat32Array(1, 1.6245039, 0.05, 0.2, 1, 1),
 "update": 0,
 "values": [Vector3(-0.2, -0.2, 0), Vector3(-0.2, -0.1, 0.7), Vector3(-0.2, -0.1, 0.2), Vector3(-0.2, -0.1, -0.1), Vector3(-0.2, -0.1, -0.1), Vector3(-0.2, -0.2, 0)]
 }
