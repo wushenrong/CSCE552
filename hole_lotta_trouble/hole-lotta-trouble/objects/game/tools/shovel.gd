@@ -26,22 +26,31 @@ func use(animation_player: AnimationPlayer) -> void:
 
 	var hit = get_world_3d().direct_space_state.intersect_ray(query)
 
-	if hit.is_empty():
-		print("Shovel: Nothing hit")
-	elif hit["collider"].is_in_group("diggable_terrain"):
-		print("Shovel hit diggable terrain: ", hit["position"])
-		if player_body is CharacterBody3D:
-			player_body.pause_movement(0.05)
-			print("Player movement paused for 0.05 seconds")
+	if !hit.is_empty():
+		print("Shovel: Hit something")
 
-		var terrain = get_tree().get_first_node_in_group("diggable_terrain")
+		var collider = hit["collider"]
+		print("Shovel: Collider name: ", collider.name)
+		print("Shovel: Collider type: ", collider.get_class())
 
-		if terrain is MeshInstance3D:
-			terrain.dig(hit["position"], hit["normal"])
+		if collider is StaticBody3D:
+			var terrain = collider.get_parent()
+
+			print("Shovel: Parent name: ", terrain.name)
+			print("Shovel: Parent type: ", terrain.get_class())
+			print("Shovel: Parent path: ", terrain.get_path())
+			print("Shovel: Has dig method: ", terrain.has_method("dig"))
+
+			if terrain is MeshInstance3D and terrain.has_method("dig"):
+				print("Shovel: Digging at position: ", hit["position"])
+				terrain.dig(hit["position"], hit["normal"])
+			else:
+				print("Shovel: Parent is not a diggable terrain mesh")
 		else:
-			print("Shovel: Could not find terrain MeshInstance3D")
+			print("Shovel: Collider is not a StaticBody3D")
+
 	else:
-		print("Shovel hit object: ", hit["collider"].name)
+		print("Shovel: Nothing hit")
 
 	super(animation_player)
 

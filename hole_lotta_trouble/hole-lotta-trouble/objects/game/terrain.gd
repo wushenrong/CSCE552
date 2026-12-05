@@ -5,16 +5,30 @@ extends MeshInstance3D
 @export var scoop_depth: float = 0.3
 
 
-@onready var collision_shape: CollisionShape3D = find_child(
-	"Terrain CollisionShape3D",
-	true,
-	false
-) as CollisionShape3D
-
-
 func _ready() -> void:
 	if mesh is ArrayMesh:
 		mesh = mesh.duplicate(true)
+
+	update_collision()
+
+
+func update_collision() -> void:
+	var collision_shape = get_node_or_null("StaticBody3D/CollisionShape3D")
+
+	if collision_shape == null:
+		print("Terrain: Could not find CollisionShape3D at ", get_path())
+		return
+
+	if mesh == null:
+		print("Terrain: Mesh is missing")
+		return
+
+	collision_shape.shape = mesh.create_trimesh_shape()
+
+	if collision_shape.shape == null:
+		print("Terrain: Failed to create collision shape")
+	else:
+		print("Terrain: Collision generated successfully")
 
 
 func dig(world_position: Vector3, world_normal: Vector3) -> void:
@@ -22,8 +36,10 @@ func dig(world_position: Vector3, world_normal: Vector3) -> void:
 		print("Terrain: Mesh is not an ArrayMesh")
 		return
 
+	var collision_shape = get_node_or_null("StaticBody3D/CollisionShape3D")
+
 	if collision_shape == null:
-		print("Terrain: Could not find CollisionShape3D")
+		print("Terrain: Could not find CollisionShape3D at ", get_path())
 		return
 
 	var local_position = to_local(world_position)
@@ -45,7 +61,6 @@ func dig(world_position: Vector3, world_normal: Vector3) -> void:
 			if distance < scoop_radius:
 				var influence = 1.0 - distance / scoop_radius
 				var displacement = scoop_depth * influence * influence
-
 				vertices[i] -= local_normal * displacement
 
 		arrays[Mesh.ARRAY_VERTEX] = vertices
@@ -61,6 +76,6 @@ func dig(world_position: Vector3, world_normal: Vector3) -> void:
 		)
 
 	mesh = updated_mesh
-	collision_shape.shape = mesh.create_trimesh_shape()
+	update_collision()
 
 	print("Terrain: Scoop created at ", world_position)
