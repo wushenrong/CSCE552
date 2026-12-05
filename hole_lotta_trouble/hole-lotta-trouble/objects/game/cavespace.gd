@@ -1,49 +1,33 @@
 extends Node3D
 
+
 @export var slice_spacing: float = 0.1
 @export var slice_edge_margin: float = 0.01
 @export var intersection_epsilon: float = 0.0001
 @export var point_merge_tolerance: float = 0.001
 
 var cave_meshes: Array[MeshInstance3D] = []
+var obstacle_meshes: Array[MeshInstance3D] = []
+var slice_polygons: Array[Dictionary] = []
 
 
 func _ready() -> void:
+	refresh_slices()
+
+
+func refresh_slices() -> void:
 	find_cave_meshes()
+	find_obstacle_meshes()
 
 	if cave_meshes.is_empty():
-		print("ERROR: Could not find any Cave Space MeshInstance3D nodes")
+		push_error("CaveSpace: No cave meshes found")
 		return
 
-	if slice_spacing <= 0.0:
-		print("ERROR: Slice spacing must be greater than zero")
-		return
+	generate_slices()
 
-	print("")
-	print("========== CAVE SPACE MESH DIAGNOSTICS ==========")
-	print("Cave Space meshes loaded: ", cave_meshes.size())
-
-	for cave_mesh in cave_meshes:
-		if cave_mesh.mesh == null:
-			print("WARNING: Mesh has no resource: ", cave_mesh.name)
-		else:
-			print("-----------------------------------")
-			print("Mesh name: ", cave_mesh.name)
-			print("Mesh type: ", cave_mesh.mesh.get_class())
-			print("Triangle count: ", get_triangle_count(cave_mesh.mesh))
-			print("Local bounds: ", cave_mesh.get_aabb())
-			print("Global position: ", cave_mesh.global_position)
-			print("Global scale: ", cave_mesh.global_transform.basis.get_scale())
-			print("Faces returned: ", cave_mesh.mesh.get_faces().size())
-
-	print("===============================================")
-
-	var bounds = get_world_bounds()
-
-	print("Combined world bounds: ", bounds)
-	print("CaveSpace root global position: ", global_position)
-
-	generate_all_slices()
+	print("Cave meshes: ", cave_meshes.size())
+	print("Obstacle meshes: ", obstacle_meshes.size())
+	print("Total slices generated: ", slice_polygons.size())
 
 
 func find_cave_meshes() -> void:
@@ -57,13 +41,37 @@ func find_cave_meshes() -> void:
 	)
 
 	for node in found_meshes:
-		if node is MeshInstance3D:
-			if node.mesh != null:
-				cave_meshes.append(node)
+		if node is MeshInstance3D and node.mesh != null:
+			cave_meshes.append(node)
 
 
-func get_triangle_count(mesh: Mesh) -> int:
-	return floori(mesh.get_faces().size() / 3.0)
+func find_obstacle_meshes() -> void:
+	obstacle_meshes.clear()
+
+	var terrain_demo = get_parent().get_node_or_null("TerrainDemo")
+
+	if terrain_demo == null:
+		push_error("CaveSpace: Could not find TerrainDemo")
+		return
+
+	var found_meshes = terrain_demo.find_children(
+		"*",
+		"MeshInstance3D",
+		true,
+		false
+	)
+
+	for node in found_meshes:
+		if not node is MeshInstance3D:
+			continue
+
+		if node.mesh == null:
+			continue
+
+		if node.name == "SurfaceRock":
+			continue
+
+		obstacle_meshes.append(node)
 
 
 func get_world_bounds() -> AABB:
@@ -88,75 +96,345 @@ func get_world_bounds() -> AABB:
 	return combined_bounds
 
 
-func generate_all_slices() -> void:
+func generate_slices() -> void:
+	slice_polygons.clear()
+
 	var bounds = get_world_bounds()
 
-	var min_height = bounds.position.y + slice_edge_margin
-	var max_height = bounds.end.y - slice_edge_margin
+	var lowest_height = bounds.position.y + slice_edge_margin
+	var highest_height = bounds.end.y - slice_edge_margin
 
-	print("")
-	print("========== GENERATING SLICES ==========")
-	print("Lowest slice: ", min_height)
-	print("Highest slice: ", max_height)
-	print("Slice spacing: ", slice_spacing)
+	if highest_height <= lowest_height:
+		push_error("CaveSpace: Invalid vertical bounds")
+		return
 
-	var height = min_height
-	var slice_number = 0
+	var slice_count = int(
+		ceil((highest_height - lowest_height) / slice_spacing)
+	) + 1
 
-	while height <= max_height:
-		print_horizontal_slice(height, slice_number)
+	for slice_index in range(slice_count):
+		var height = lowest_height + slice_index * slice_spacing
 
-		height += slice_spacing
-		slice_number += 1
+		if height > highest_height:
+			break
 
-	print("Total slices generated: ", slice_number)
-	print("=======================================")
+		var available = generate_available_polygons(height)
+
+		for polygon in available:
+			if polygon.size() < 3:
+				continue
+
+			if Geometry2D.triangulate_polygon(polygon).size() < 3:
+				continue
+
+			slice_polygons.append({
+				"height": height,
+				"polygon": polygon
+			})
+
+	print("Available fill polygons: ", slice_polygons.size())
 
 
-func print_horizontal_slice(
-	slice_height: float,
-	slice_number: int
-) -> void:
-	var plane_y = slice_height
+func generate_available_polygons(
+	height: float
+) -> Array[PackedVector2Array]:
+	var available: Array[PackedVector2Array] = []
 
+	for cave_mesh in cave_meshes:
+		var contours = get_mesh_outlines_at_height(
+			cave_mesh,
+			height
+		)
+
+		var cave_regions = build_cave_regions(contours)
+
+		available = merge_polygon_sets(
+			available,
+			cave_regions
+		)
+
+	var original_cave_regions = available.duplicate()
+
+	for obstacle in obstacle_meshes:
+		var contours = get_mesh_outlines_at_height(
+			obstacle,
+			height
+		)
+
+		if obstacle.name == "UndergroundDirt":
+			available = apply_underground_dirt_contours(
+				available,
+				original_cave_regions,
+				contours
+			)
+		else:
+			available = apply_obstacle_contours(
+				available,
+				contours
+			)
+
+	return available
+
+
+func apply_underground_dirt_contours(
+	available: Array[PackedVector2Array],
+	original_cave: Array[PackedVector2Array],
+	contours: Array[PackedVector2Array]
+) -> Array[PackedVector2Array]:
+	var result = available
+
+	var depths: Array[int] = []
+	var maximum_depth = 0
+
+	for i in range(contours.size()):
+		var depth = get_contour_depth(contours, i)
+		depths.append(depth)
+		maximum_depth = max(maximum_depth, depth)
+
+	for depth in range(maximum_depth + 1):
+		for i in range(contours.size()):
+			if depths[i] != depth:
+				continue
+
+			if depth % 2 == 0:
+				result = subtract_polygon(
+					result,
+					contours[i]
+				)
+			else:
+				var restored: Array[PackedVector2Array] = []
+
+				for cave_polygon in original_cave:
+					var intersections = Geometry2D.intersect_polygons(
+						cave_polygon,
+						contours[i]
+					)
+
+					restored.append_array(intersections)
+
+				result = merge_polygon_sets(
+					result,
+					restored
+				)
+
+	return result
+
+
+func apply_obstacle_contours(
+	available: Array[PackedVector2Array],
+	contours: Array[PackedVector2Array]
+) -> Array[PackedVector2Array]:
+	var obstacle_regions = build_cave_regions(contours)
+	var result = available
+
+	for obstacle_region in obstacle_regions:
+		result = subtract_polygon(
+			result,
+			obstacle_region
+		)
+
+	return result
+
+
+func build_cave_regions(
+	contours: Array[PackedVector2Array]
+) -> Array[PackedVector2Array]:
+	var result: Array[PackedVector2Array] = []
+
+	var depths: Array[int] = []
+	var maximum_depth = 0
+
+	for i in range(contours.size()):
+		var depth = get_contour_depth(contours, i)
+		depths.append(depth)
+		maximum_depth = max(maximum_depth, depth)
+
+	for depth in range(maximum_depth + 1):
+		for i in range(contours.size()):
+			if depths[i] != depth:
+				continue
+
+			if depth % 2 == 0:
+				result = merge_polygon_sets(
+					result,
+					[contours[i]]
+				)
+			else:
+				result = subtract_polygon(
+					result,
+					contours[i]
+				)
+
+	return result
+
+
+func get_contour_depth(
+	contours: Array[PackedVector2Array],
+	index: int
+) -> int:
+	var sample = get_interior_sample(contours[index])
+	var depth = 0
+
+	for i in range(contours.size()):
+		if i == index:
+			continue
+
+		if Geometry2D.is_point_in_polygon(
+			sample,
+			contours[i]
+		):
+			depth += 1
+
+	return depth
+
+
+func get_interior_sample(
+	polygon: PackedVector2Array
+) -> Vector2:
+	if polygon.size() < 3:
+		return Vector2.ZERO
+
+	var offset = max(point_merge_tolerance * 4.0, 0.01)
+
+	for i in range(polygon.size()):
+		var a = polygon[i]
+		var b = polygon[(i + 1) % polygon.size()]
+		var edge = b - a
+
+		if edge.length_squared() < 0.000001:
+			continue
+
+		var normal = Vector2(-edge.y, edge.x).normalized()
+		var midpoint = (a + b) * 0.5
+
+		var first_sample = midpoint + normal * offset
+
+		if Geometry2D.is_point_in_polygon(first_sample, polygon):
+			return first_sample
+
+		var second_sample = midpoint - normal * offset
+
+		if Geometry2D.is_point_in_polygon(second_sample, polygon):
+			return second_sample
+
+	return get_polygon_center(polygon)
+
+
+func get_polygon_center(
+	polygon: PackedVector2Array
+) -> Vector2:
+	var center = Vector2.ZERO
+
+	for point in polygon:
+		center += point
+
+	return center / float(polygon.size())
+
+
+func merge_polygon_sets(
+	first: Array[PackedVector2Array],
+	second: Array[PackedVector2Array]
+) -> Array[PackedVector2Array]:
+	var result = first.duplicate()
+
+	for addition in second:
+		var pending: Array[PackedVector2Array] = [addition]
+		var updated: Array[PackedVector2Array] = []
+
+		for existing in result:
+			var next_pending: Array[PackedVector2Array] = []
+
+			for candidate in pending:
+				var merged = Geometry2D.merge_polygons(
+					existing,
+					candidate
+				)
+
+				if merged.is_empty():
+					next_pending.append(candidate)
+				else:
+					updated.append_array(merged)
+
+			if next_pending.is_empty():
+				pending = []
+				break
+
+			updated.append(existing)
+			pending = next_pending
+
+		updated.append_array(pending)
+		result = updated
+
+	return result
+
+
+func subtract_polygon(
+	polygons: Array[PackedVector2Array],
+	cutter: PackedVector2Array
+) -> Array[PackedVector2Array]:
+	var result: Array[PackedVector2Array] = []
+
+	for polygon in polygons:
+		var clipped = Geometry2D.clip_polygons(
+			polygon,
+			cutter
+		)
+
+		result.append_array(clipped)
+
+	return result
+
+
+func get_mesh_outlines_at_height(
+	mesh_instance: MeshInstance3D,
+	slice_height: float
+) -> Array[PackedVector2Array]:
+	var result: Array[PackedVector2Array] = []
+
+	if mesh_instance.mesh == null:
+		return result
+
+	var faces = mesh_instance.mesh.get_faces()
 	var points: Array[Vector3] = []
 	var segments: Array[Vector2i] = []
 
-	print("")
-	print("========== SLICE ", slice_number, " ==========")
-	print("World plane Y: ", plane_y)
+	for i in range(0, faces.size(), 3):
+		var a = mesh_instance.to_global(faces[i])
+		var b = mesh_instance.to_global(faces[i + 1])
+		var c = mesh_instance.to_global(faces[i + 2])
 
-	for cave_mesh in cave_meshes:
-		var faces = cave_mesh.mesh.get_faces()
+		var intersections = intersect_triangle_with_plane(
+			a,
+			b,
+			c,
+			slice_height
+		)
 
-		for i in range(0, faces.size(), 3):
-			var a = cave_mesh.to_global(faces[i])
-			var b = cave_mesh.to_global(faces[i + 1])
-			var c = cave_mesh.to_global(faces[i + 2])
+		if intersections.size() != 2:
+			continue
 
-			var intersections = intersect_triangle_with_plane(
-				a, b, c, plane_y
-			)
+		var point_a = find_or_add_point(
+			points,
+			intersections[0]
+		)
 
-			if intersections.size() == 2:
-				var point_a = find_or_add_point(points, intersections[0])
-				var point_b = find_or_add_point(points, intersections[1])
+		var point_b = find_or_add_point(
+			points,
+			intersections[1]
+		)
 
-				if point_a == point_b:
-					continue
+		if point_a == point_b:
+			continue
 
-				var segment = Vector2i(
-					min(point_a, point_b),
-					max(point_a, point_b)
-				)
+		var segment = Vector2i(
+			min(point_a, point_b),
+			max(point_a, point_b)
+		)
 
-				if not segments.has(segment):
-					segments.append(segment)
+		if not segments.has(segment):
+			segments.append(segment)
 
-	print("Unique intersection points: ", points.size())
-	print("Unique intersection segments: ", segments.size())
-
-	build_outlines(points, segments, slice_height, slice_number)
+	return build_outlines(points, segments)
 
 
 func intersect_triangle_with_plane(
@@ -229,10 +507,9 @@ func find_or_add_point(
 
 func build_outlines(
 	points: Array[Vector3],
-	segments: Array[Vector2i],
-	slice_height: float,
-	slice_number: int
-) -> void:
+	segments: Array[Vector2i]
+) -> Array[PackedVector2Array]:
+	var result: Array[PackedVector2Array] = []
 	var connections: Array = []
 
 	for i in range(points.size()):
@@ -243,38 +520,10 @@ func build_outlines(
 		connections[segment.x].append(i)
 		connections[segment.y].append(i)
 
-	var degree_zero := 0
-	var degree_one := 0
-	var degree_two := 0
-	var degree_other := 0
-
-	for i in range(connections.size()):
-		var degree = connections[i].size()
-
-		if degree == 0:
-			degree_zero += 1
-		elif degree == 1:
-			degree_one += 1
-			print("ENDPOINT at ", points[i], " | Connections: ", degree)
-		elif degree == 2:
-			degree_two += 1
-		else:
-			degree_other += 1
-			print("BRANCH at ", points[i], " | Connections: ", degree)
-
-	print("----- CONNECTION DIAGNOSTICS -----")
-	print("Points with 0 connections: ", degree_zero)
-	print("Points with 1 connection: ", degree_one)
-	print("Points with 2 connections: ", degree_two)
-	print("Points with more than 2 connections: ", degree_other)
-	print("----------------------------------")
-
 	var used_segments: Array[bool] = []
 
 	for i in range(segments.size()):
 		used_segments.append(false)
-
-	var outline_number = 0
 
 	for i in range(segments.size()):
 		if used_segments[i]:
@@ -317,105 +566,18 @@ func build_outlines(
 
 			outline.append(current_point)
 
-		outline_number += 1
+		if not closed:
+			continue
 
-		if closed:
-			print("Outline ", outline_number, ": CLOSED | Points: ", outline.size())
-			outline.pop_back()
+		outline.pop_back()
 
-			triangulate_outline(
-				points,
-				outline,
-				slice_height,
-				slice_number
-			)
-		else:
-			print("Outline ", outline_number, ": OPEN | Points: ", outline.size())
+		var polygon := PackedVector2Array()
 
-	print("Total outlines found: ", outline_number)
+		for point_index in outline:
+			var point = points[point_index]
+			polygon.append(Vector2(point.x, point.z))
 
+		if polygon.size() >= 3:
+			result.append(polygon)
 
-func triangulate_outline(
-	points: Array[Vector3],
-	outline: Array[int],
-	slice_height: float,
-	slice_number: int
-) -> void:
-	if outline.size() < 3:
-		print("ERROR: Not enough points to triangulate")
-		return
-
-	var polygon := PackedVector2Array()
-
-	for point_index in outline:
-		var point = points[point_index]
-		polygon.append(Vector2(point.x, point.z))
-
-	var triangle_indices = Geometry2D.triangulate_polygon(polygon)
-
-	if triangle_indices.is_empty():
-		print("ERROR: Polygon triangulation failed")
-		return
-
-	print("Polygon vertices: ", polygon.size())
-	print("Interior triangles: ", triangle_indices.size() / 3)
-
-	create_slice_visualization(
-		polygon,
-		triangle_indices,
-		slice_height,
-		slice_number
-	)
-
-
-func create_slice_visualization(
-	polygon: PackedVector2Array,
-	triangle_indices: PackedInt32Array,
-	slice_height: float,
-	slice_number: int
-) -> void:
-	var vertices := PackedVector3Array()
-
-	for index in triangle_indices:
-		var point = polygon[index]
-
-		vertices.append(
-			Vector3(
-				point.x - global_position.x,
-				0.0,
-				point.y - global_position.z
-			)
-		)
-
-	var mesh := ArrayMesh.new()
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = vertices
-
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-
-	var visual := MeshInstance3D.new()
-	visual.name = "SliceVisualization_" + str(slice_number)
-	visual.mesh = mesh
-	visual.top_level = false
-
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(1.0, 0.0, 0.0, 1.0)
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.no_depth_test = true
-
-	visual.material_override = material
-
-	add_child(visual)
-
-	visual.visible = false
-
-	visual.position.y = (
-		slice_height
-		- global_position.y
-	)
-
-	print("Visualization created: ", visual.name)
-	print("Visualization visible: ", visual.is_visible_in_tree())
-	print("Visualization triangles: ", triangle_indices.size() / 3)
+	return result

@@ -37,67 +37,70 @@ data = PackedVector3Array(-1, 0, 0, -1, 1, -1, -1, 1, 0, -1, 0, 0, -1, 0, -1, -1
 
 [node name="TerrainDemo" unique_id=1142234527 instance=ExtResource("1_b4cco")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FirstDirtFill" parent_id_path=PackedInt32Array(1289413849) index="0" unique_id=1085753982]
+[node name="StaticBody3D" type="StaticBody3D" parent="FirstDirtFill" parent_id_path=PackedInt32Array(291714099) index="0" unique_id=1085753982]
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FirstDirtFill/StaticBody3D" index="0" unique_id=635658172]
 shape = SubResource("ConcavePolygonShape3D_b4cco")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="GrassLayer" parent_id_path=PackedInt32Array(1940002607) index="0" unique_id=1856430038]
+[node name="StaticBody3D" type="StaticBody3D" parent="GrassLayer" parent_id_path=PackedInt32Array(175068616) index="0" unique_id=1856430038]
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GrassLayer/StaticBody3D" index="0" unique_id=1124896608]
 shape = SubResource("ConcavePolygonShape3D_pga2l")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pipe1" parent_id_path=PackedInt32Array(1014494314) index="0" unique_id=719467391]
+[node name="OutOfBoundsCube" parent="." index="2" unique_id=514426626]
+layers = 2
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Pipe1" parent_id_path=PackedInt32Array(1089624794) index="0" unique_id=719467391]
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pipe1/StaticBody3D" index="0" unique_id=1609938074]
 shape = SubResource("ConcavePolygonShape3D_183ei")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pipe2" parent_id_path=PackedInt32Array(513434553) index="0" unique_id=1141615814]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pipe2" parent_id_path=PackedInt32Array(692767572) index="0" unique_id=1141615814]
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pipe2/StaticBody3D" index="0" unique_id=34107470]
 shape = SubResource("ConcavePolygonShape3D_764ac")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="SecondDirtFill" parent_id_path=PackedInt32Array(890367359) index="0" unique_id=813584904]
+[node name="StaticBody3D" type="StaticBody3D" parent="SecondDirtFill" parent_id_path=PackedInt32Array(1422383439) index="0" unique_id=813584904]
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SecondDirtFill/StaticBody3D" index="0" unique_id=1689886925]
 shape = SubResource("ConcavePolygonShape3D_75y73")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="StoneObst_1" parent_id_path=PackedInt32Array(1589132748) index="0" unique_id=346782535]
+[node name="StaticBody3D" type="StaticBody3D" parent="StoneObst_1" parent_id_path=PackedInt32Array(326414027) index="0" unique_id=346782535]
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StoneObst_1/StaticBody3D" index="0" unique_id=1328446124]
 shape = SubResource("ConcavePolygonShape3D_63ew6")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="StoneObst_2" parent_id_path=PackedInt32Array(443517750) index="0" unique_id=1584739099]
+[node name="StaticBody3D" type="StaticBody3D" parent="StoneObst_2" parent_id_path=PackedInt32Array(961028697) index="0" unique_id=1584739099]
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StoneObst_2/StaticBody3D" index="0" unique_id=100893623]
 shape = SubResource("ConcavePolygonShape3D_53w32")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="StoneObst_3" parent_id_path=PackedInt32Array(125215362) index="0" unique_id=1972045600]
+[node name="StaticBody3D" type="StaticBody3D" parent="StoneObst_3" parent_id_path=PackedInt32Array(158076536) index="0" unique_id=1972045600]
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StoneObst_3/StaticBody3D" index="0" unique_id=1577548793]
 shape = SubResource("ConcavePolygonShape3D_x3tpr")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="SurfaceDirt" parent_id_path=PackedInt32Array(1566033590) index="0" unique_id=1658679364]
+[node name="StaticBody3D" type="StaticBody3D" parent="SurfaceDirt" parent_id_path=PackedInt32Array(1499680912) index="0" unique_id=1658679364]
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SurfaceDirt/StaticBody3D" index="0" unique_id=168002370]
 shape = SubResource("ConcavePolygonShape3D_d24js")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="SurfaceRock" parent_id_path=PackedInt32Array(1762225718) index="0" unique_id=441198680]
+[node name="StaticBody3D" type="StaticBody3D" parent="SurfaceRock" parent_id_path=PackedInt32Array(1100303321) index="0" unique_id=441198680]
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SurfaceRock/StaticBody3D" index="0" unique_id=1219177118]
 shape = SubResource("ConcavePolygonShape3D_6861w")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="UndergroundDirt" parent_id_path=PackedInt32Array(1944420467) index="0" unique_id=510715862]
+[node name="StaticBody3D" type="StaticBody3D" parent="UndergroundDirt" parent_id_path=PackedInt32Array(516418442) index="0" unique_id=510715862]
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="UndergroundDirt/StaticBody3D" index="0" unique_id=1630184337]
