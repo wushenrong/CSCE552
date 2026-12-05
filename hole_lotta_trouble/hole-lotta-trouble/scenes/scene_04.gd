@@ -1,13 +1,14 @@
-extends CanvasLayer
+extends Control
 
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause_game"):
 		_unpause_game()
+		accept_event()
 
 
 func pause_game() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
 	show()
 

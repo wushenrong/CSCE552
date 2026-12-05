@@ -8,9 +8,10 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_ll8tb"]
 size = Vector3(0.47668457, 0.47109985, 0.8345394)
 
-[node name="Flashlight" type="StaticBody3D" unique_id=1005849173]
+[node name="Flashlight" type="AnimatableBody3D" unique_id=1142837477]
 collision_layer = 4
 collision_mask = 2
+sync_to_physics = false
 script = ExtResource("1_kim1g")
 
 [node name="FlashlightModel" parent="." unique_id=1382893350 instance=ExtResource("1_v3h2o")]

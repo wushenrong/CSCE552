@@ -1,3 +1,70 @@
 [gd_scene format=3 uid="uid://cdnjbcgh8njht"]
 
-[node name="HUD" type="CanvasLayer" unique_id=2063488134]
+[ext_resource type="Script" uid="uid://cgpm1mppxvspb" path="res://objects/gui/hud.gd" id="1_ef0v2"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1275198390]
+layer = -1
+script = ExtResource("1_ef0v2")
+
+[node name="HealthPanel" type="PanelContainer" parent="." unique_id=1476759441]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -80.0
+offset_right = 250.0
+offset_bottom = -30.0
+grow_vertical = 0
+
+[node name="HealthLabel" type="Label" parent="HealthPanel" unique_id=1280287141]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Health: 100"
+horizontal_alignment = 1
+
+[node name="HoleFilledPanel" type="PanelContainer" parent="." unique_id=274553881]
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 350.0
+offset_bottom = 100.0
+
+[node name="HoleFilledLabel" type="Label" parent="HoleFilledPanel" unique_id=1691665687]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Hole Filled: 0%"
+
+[node name="ToolPanel" type="PanelContainer" parent="." unique_id=1778278848]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -80.0
+offset_right = -40.0
+offset_bottom = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="ToolLabel" type="Label" parent="ToolPanel" unique_id=816522975]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Fill Nozzle"
+horizontal_alignment = 2
+
+[node name="ControlsPanel" type="PanelContainer" parent="." unique_id=1123942446]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -225.0
+offset_top = -30.0
+offset_right = 225.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ControlsLabel" type="RichTextLabel" parent="ControlsPanel" unique_id=1850164354]
+layout_mode = 2
+text = "Right Click: Use Tool		F: Swap Tool		ESC: Pause"
+horizontal_alignment = 1

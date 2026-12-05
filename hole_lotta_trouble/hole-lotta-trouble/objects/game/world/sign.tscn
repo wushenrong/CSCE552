@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ho6sq32p1rp"]
+
+[ext_resource type="PackedScene" uid="uid://t1fjcmw15cgg" path="res://assets/models/wooden_sign.glb" id="1_f6r32"]
+
+[node name="Sign" type="Node3D" unique_id=511010815]
+
+[node name="wooden_sign" parent="." unique_id=113928137 instance=ExtResource("1_f6r32")]

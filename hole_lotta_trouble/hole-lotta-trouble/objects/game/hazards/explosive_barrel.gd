@@ -1,33 +1,63 @@
 extends Hazard
 
+const MINIMUM_IMPULSE_SQUARED = 16
 
 @onready var explosion_radius: Area3D = $ExplosionRadius
 
+var previous_linear_velocity: Vector3
+var previous_angular_velocity: Vector3
+var previous_position: Vector3
+
+
+func _physics_process(_delta: float) -> void:
+	previous_linear_velocity = linear_velocity
+	previous_angular_velocity = angular_velocity
+	previous_position = position
+
 
 func explode():
+	$ExplosionSFX.play()
+
 	var in_explosion = explosion_radius.get_overlapping_bodies()
 
 	for node in in_explosion:
-		var force_direction = (node.position - position).normalized()
-		# if node.has_method("explode"):
-		# 	node.explode()
+		var impulse_direction = (node.position - position).normalized()
 
 		if node is RigidBody3D:
-			node.apply_impulse(force_direction)
+			node.apply_impulse(impulse_direction * 20)
+
+			if node.has_method("set_to_explode"):
+				node.set_to_explode()
 
 		if node is CharacterBody3D:
-			# node.velocity += force_direction
-			pass
+			# TODO: Impulse is not accurate
+			if node.has_method("damage"):
+				node.damage(20)
 
-	print("Barrel Exploded")
+			node.velocity += impulse_direction * 50
 
 	queue_free()
 
 
-func _on_body_entered(body: Node) -> void:
-	if body is Tool:
-		# TODO: Check if tool is only shovel or pickaxe and has been swang
-		print(body.name)
-		explode()
+func set_to_explode():
+	await get_tree().create_timer(1.0).timeout
+	explode()
 
-	# TODO: Check if body is world and should explode with enough force
+
+func _on_body_entered(body: Node) -> void:
+	# https://github.com/godotengine/godot-proposals/issues/487#issuecomment-2926362304
+	var state = PhysicsServer3D.body_get_direct_state(get_rid())
+
+	for i in state.get_contact_count():
+		var contact_point = state.get_contact_collider_position(i)
+
+		var current_point_velocity = HazardUtilities.get_point_velocity(contact_point, linear_velocity, angular_velocity, position)
+
+		var previous_point_velocity = HazardUtilities.get_point_velocity(contact_point, previous_linear_velocity, previous_angular_velocity, previous_position)
+
+		var impulse = current_point_velocity - previous_point_velocity
+
+		print(impulse.length_squared())
+		if body is Tool and impulse.length_squared() > MINIMUM_IMPULSE_SQUARED:
+			explode()
+			break
