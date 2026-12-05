@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b4x3207lnb12p"
-path="res://.godot/imported/cave_terrain_(6,5,5).glb-32b28a81466f545d5a40d71bc5343a76.scn"
+uid="uid://bvym2xe2xi702"
+path="res://.godot/imported/TerrainDemo.glb-17eb357321eae7c6d0b0cbafe9678b70.scn"
 
 [deps]
 
-source_file="res://assets/terrain/Terrain GLB exports/cave_terrain_(6,5,5).glb"
-dest_files=["res://.godot/imported/cave_terrain_(6,5,5).glb-32b28a81466f545d5a40d71bc5343a76.scn"]
+source_file="res://assets/terrain/Terrain GLB exports/TerrainDemo.glb"
+dest_files=["res://.godot/imported/TerrainDemo.glb-17eb357321eae7c6d0b0cbafe9678b70.scn"]
 
 [params]
 
