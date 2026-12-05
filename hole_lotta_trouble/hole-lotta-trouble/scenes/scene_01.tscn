@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxcf4mjbnx7ns"]
 
 [ext_resource type="Script" uid="uid://dhjlitsv6by26" path="res://scenes/scene_01.gd" id="1_7jrgq"]
+[ext_resource type="PackedScene" uid="uid://d15jhbrbk0q5y" path="res://scenes/scene_06.tscn" id="2_s6m4v"]
 
 [node name="MainMenu" type="Control" unique_id=1659887130]
 layout_mode = 3
@@ -31,9 +32,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -250.0
-offset_top = -190.0
+offset_top = -202.0
 offset_right = 250.0
-offset_bottom = 260.0
+offset_bottom = 357.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -46,6 +47,12 @@ layout_mode = 2
 disabled = true
 text = "Continue"
 
+[node name="LoadButton" type="Button" parent="VBoxContainer" unique_id=878602791]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Load Game"
+
 [node name="SettingsButton" type="Button" parent="VBoxContainer" unique_id=1214051787]
 layout_mode = 2
 text = "Settings"
@@ -54,7 +61,12 @@ text = "Settings"
 layout_mode = 2
 text = "Quit Game"
 
+[node name="SavesMenu" parent="." unique_id=1301423596 instance=ExtResource("2_s6m4v")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/QuitGameButton" to="." method="_on_quit_game_button_pressed"]

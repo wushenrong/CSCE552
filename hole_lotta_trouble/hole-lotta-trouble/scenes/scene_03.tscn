@@ -6,11 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://b7o42i4t8yae3" path="res://scenes/scene_04.tscn" id="3_ydii0"]
 [ext_resource type="PackedScene" uid="uid://cdnjbcgh8njht" path="res://objects/gui/hud.tscn" id="4_i32yi"]
 [ext_resource type="PackedScene" uid="uid://fy0pnymke0mq" path="res://scenes/scene_05.tscn" id="6_i32yi"]
+[ext_resource type="PackedScene" path="res://objects/game/kill_box.tscn" id="7_kill"]
 
 [node name="GameWorld" type="Node3D" unique_id=492706145]
 script = ExtResource("1_lkbgj")
 
 [node name="World" parent="." unique_id=249649759 instance=ExtResource("2_lkbgj")]
+
+[node name="KillBox" parent="." instance=ExtResource("7_kill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -48, 0)
 
 [node name="Player" parent="." unique_id=33879716 instance=ExtResource("1_nhmps")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 35, 0)
@@ -20,8 +24,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 35, 0)
 [node name="DiedMessage" parent="." unique_id=334162757 instance=ExtResource("6_i32yi")]
 visible = false
 
-[node name="PauseMenu" parent="." unique_id=1968234638 instance=ExtResource("3_ydii0")]
+[node name="PauseMenu" parent="." unique_id=1968234638 node_paths=PackedStringArray("game_world") instance=ExtResource("3_ydii0")]
 visible = false
+game_world = NodePath("..")
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1572093846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.1, 0)
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]
 [connection signal="health_changed" from="Player" to="HUD" method="set_health_label"]
