@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://drusbkkckkpdv"]
+
+[ext_resource type="PackedScene" uid="uid://bvym2xe2xi702" path="res://assets/terrain/Terrain GLB exports/TerrainDemo.glb" id="1_b4cco"]
+
+[node name="TerrainDemo" unique_id=911040572 instance=ExtResource("1_b4cco")]

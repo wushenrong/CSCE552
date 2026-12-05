@@ -30,6 +30,9 @@ func use(animation_player: AnimationPlayer) -> void:
 		print("Shovel: Nothing hit")
 	elif hit["collider"].is_in_group("diggable_terrain"):
 		print("Shovel hit diggable terrain: ", hit["position"])
+		if player_body is CharacterBody3D:
+			player_body.pause_movement(0.05)
+			print("Player movement paused for 0.05 seconds")
 
 		var terrain = get_tree().get_first_node_in_group("diggable_terrain")
 

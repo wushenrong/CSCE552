@@ -167,8 +167,9 @@ player_body = NodePath("../../../..")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 visible = false
 
-[node name="Shovel" parent="Head/Camera3D/Hand" unique_id=457291985 instance=ExtResource("7_k3wig")]
+[node name="Shovel" parent="Head/Camera3D/Hand" unique_id=457291985 node_paths=PackedStringArray("player_body") instance=ExtResource("7_k3wig")]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -0.2, -0.2, 0)
+player_body = NodePath("../../../..")
 animation_name = "shove"
 
 [node name="Pickaxe" parent="Head/Camera3D/Hand" unique_id=274993237 instance=ExtResource("5_410g5")]

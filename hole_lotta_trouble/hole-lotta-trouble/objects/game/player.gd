@@ -8,6 +8,8 @@ extends CharacterBody3D
 # TODO: Move this and FOV to settings
 var mouse_sensitivity = 0.003
 
+var movement_pause: float = 0.0
+
 
 @onready var head: Node3D = $Head
 
@@ -25,7 +27,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		head.rotation.x = clamp(head.rotation.x, -PI / 2, PI / 2)
 
 
+func pause_movement(duration: float) -> void:
+	movement_pause = maxf(movement_pause, duration)
+
+
 func _physics_process(delta: float) -> void:
+	if movement_pause > 0.0:
+		movement_pause -= delta
+		velocity = Vector3.ZERO
+		move_and_slide()
+		return
+
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta

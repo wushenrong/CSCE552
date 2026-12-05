@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://4ti55ood42ax"
-path="res://.godot/imported/world_terrain.glb-9537fef94f3f4486fcecca5dc7b3f3a6.scn"
+uid="uid://d1cqct3yj57bo"
+path="res://.godot/imported/TerrainDemo.glb-88b5460ded08ecc317201b4a995bd909.scn"
 
 [deps]
 
-source_file="res://assets/terrain/Terrain GLB exports/world_terrain.glb"
-dest_files=["res://.godot/imported/world_terrain.glb-9537fef94f3f4486fcecca5dc7b3f3a6.scn"]
+source_file="res://assets/terrain/Blender Files/TerrainDemo.glb"
+dest_files=["res://.godot/imported/TerrainDemo.glb-88b5460ded08ecc317201b4a995bd909.scn"]
 
 [params]
 
