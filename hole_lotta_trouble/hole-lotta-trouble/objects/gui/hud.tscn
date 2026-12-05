@@ -1,70 +1,325 @@
 [gd_scene format=3 uid="uid://cdnjbcgh8njht"]
 
 [ext_resource type="Script" uid="uid://cgpm1mppxvspb" path="res://objects/gui/hud.gd" id="1_ef0v2"]
+[ext_resource type="FontFile" uid="uid://wc4ca762v6ta" path="res://assets/gui/fonts/kenney_bold.ttf" id="2_font"]
+[ext_resource type="Texture2D" uid="uid://bvqax3mflg7p3" path="res://assets/gui/panel_wood.png" id="3_wood"]
+[ext_resource type="Texture2D" uid="uid://dgqxyqy7lki45" path="res://assets/gui/bar_back.png" id="4_bar_back"]
+[ext_resource type="Texture2D" uid="uid://b2tj1eaxngslm" path="res://assets/gui/bar_fill.png" id="5_bar_fill"]
+[ext_resource type="Texture2D" uid="uid://cfsubq5fbkrku" path="res://assets/gui/icons/heart.png" id="6_heart"]
+[ext_resource type="Texture2D" uid="uid://dyy2mtw8y8nxu" path="res://assets/gui/icons/hole_fill.png" id="7_hole_fill"]
+[ext_resource type="Texture2D" uid="uid://dbxowkp6uy3du" path="res://assets/gui/win_star.png" id="8_star"]
+[ext_resource type="Texture2D" uid="uid://obxa77eujjfw" path="res://assets/gui/prompts/mouse_right.png" id="9_mouse"]
+[ext_resource type="Texture2D" uid="uid://dwbnydqj1sys5" path="res://assets/gui/prompts/key_f.png" id="10_key_f"]
+[ext_resource type="Texture2D" uid="uid://brlud747m6q88" path="res://assets/gui/prompts/key_escape.png" id="11_key_esc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
+content_margin_left = 22.0
+content_margin_top = 16.0
+content_margin_right = 22.0
+content_margin_bottom = 16.0
+texture = ExtResource("3_wood")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+
+[sub_resource type="Theme" id="Theme_hud"]
+default_font = ExtResource("2_font")
+default_font_size = 26
+HBoxContainer/constants/separation = 12
+Label/colors/font_color = Color(1, 0.96, 0.88, 1)
+Label/colors/font_outline_color = Color(0.16, 0.09, 0.04, 1)
+Label/constants/outline_size = 8
+Label/font_sizes/font_size = 26
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_panel")
+VBoxContainer/constants/separation = 8
+
+[sub_resource type="Gradient" id="Gradient_flash"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0.6)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_flash"]
+gradient = SubResource("Gradient_flash")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bar_back"]
+texture = ExtResource("4_bar_back")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bar_fill"]
+texture = ExtResource("5_bar_fill")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+expand_margin_left = -4.0
+expand_margin_top = -4.0
+expand_margin_right = -4.0
+expand_margin_bottom = -4.0
+modulate_color = Color(0.45, 0.8, 0.3, 1)
 
 [node name="HUD" type="CanvasLayer" unique_id=1275198390]
 layer = -1
 script = ExtResource("1_ef0v2")
 
-[node name="HealthPanel" type="PanelContainer" parent="." unique_id=1476759441]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 50.0
-offset_top = -80.0
-offset_right = 250.0
-offset_bottom = -30.0
-grow_vertical = 0
-
-[node name="HealthLabel" type="Label" parent="HealthPanel" unique_id=1280287141]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Health: 100"
-horizontal_alignment = 1
-
-[node name="HoleFilledPanel" type="PanelContainer" parent="." unique_id=274553881]
-offset_left = 50.0
-offset_top = 50.0
-offset_right = 350.0
-offset_bottom = 100.0
-
-[node name="HoleFilledLabel" type="Label" parent="HoleFilledPanel" unique_id=1691665687]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Hole Filled: 0%"
-
-[node name="ToolPanel" type="PanelContainer" parent="." unique_id=1778278848]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -340.0
-offset_top = -80.0
-offset_right = -40.0
-offset_bottom = -30.0
-grow_horizontal = 0
-grow_vertical = 0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_hud")
 
-[node name="ToolLabel" type="Label" parent="ToolPanel" unique_id=816522975]
+[node name="DamageFlash" type="TextureRect" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_flash")
+expand_mode = 1
+
+[node name="HealthPanel" type="PanelContainer" parent="Root"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/HealthPanel"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Fill Nozzle"
-horizontal_alignment = 2
+mouse_filter = 2
 
-[node name="ControlsPanel" type="PanelContainer" parent="." unique_id=1123942446]
+[node name="HeartIcon" type="TextureRect" parent="Root/HealthPanel/HBoxContainer"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthBar" type="ProgressBar" parent="Root/HealthPanel/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 44)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxTexture_bar_back")
+theme_override_styles/fill = SubResource("StyleBoxTexture_bar_fill")
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="Root/HealthPanel/HBoxContainer/HealthBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FillPanel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/FillPanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Header" type="HBoxContainer" parent="Root/FillPanel/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="FillIcon" type="TextureRect" parent="Root/FillPanel/VBoxContainer/Header"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("7_hole_fill")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FillLabel" type="Label" parent="Root/FillPanel/VBoxContainer/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hole Filled: 0%"
+
+[node name="FillBar" type="ProgressBar" parent="Root/FillPanel/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 40)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxTexture_bar_back")
+theme_override_styles/fill = SubResource("StyleBoxTexture_bar_fill")
+show_percentage = false
+
+[node name="WinMarker" type="Control" parent="Root/FillPanel/VBoxContainer/FillBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.9
+anchor_right = 0.9
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = 2.0
+offset_right = 3.0
+offset_bottom = -2.0
+mouse_filter = 2
+
+[node name="Line" type="ColorRect" parent="Root/FillPanel/VBoxContainer/FillBar/WinMarker"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.8, 0.3, 1)
+
+[node name="Star" type="TextureRect" parent="Root/FillPanel/VBoxContainer/FillBar/WinMarker"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -14.0
+offset_top = -26.0
+offset_right = 14.0
+offset_bottom = 2.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("8_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Hotbar" type="VBoxContainer" parent="Root"]
+layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -225.0
-offset_top = -30.0
-offset_right = 225.0
+offset_left = -400.0
+offset_top = -240.0
+offset_right = 400.0
+offset_bottom = -28.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
 
-[node name="ControlsLabel" type="RichTextLabel" parent="ControlsPanel" unique_id=1850164354]
+[node name="SelectedItemPanel" type="PanelContainer" parent="Root/Hotbar"]
 layout_mode = 2
-text = "Right Click: Use Tool		F: Swap Tool		ESC: Pause"
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="SelectedItemLabel" type="Label" parent="Root/Hotbar/SelectedItemPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
+
+[node name="ItemSlots" type="HBoxContainer" parent="Root/Hotbar"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ControlsPanel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -32.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/ControlsPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="UseHint" type="HBoxContainer" parent="Root/ControlsPanel/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Root/ControlsPanel/VBoxContainer/UseHint"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_mouse")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/ControlsPanel/VBoxContainer/UseHint"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Use Tool"
+
+[node name="SwapHint" type="HBoxContainer" parent="Root/ControlsPanel/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Root/ControlsPanel/VBoxContainer/SwapHint"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_key_f")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/ControlsPanel/VBoxContainer/SwapHint"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Swap Tool"
+
+[node name="PauseHint" type="HBoxContainer" parent="Root/ControlsPanel/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Root/ControlsPanel/VBoxContainer/PauseHint"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("11_key_esc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/ControlsPanel/VBoxContainer/PauseHint"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Pause"

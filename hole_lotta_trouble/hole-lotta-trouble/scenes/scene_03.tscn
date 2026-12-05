@@ -15,7 +15,8 @@ script = ExtResource("1_lkbgj")
 [node name="Player" parent="." unique_id=33879716 instance=ExtResource("1_nhmps")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 35, 0)
 
-[node name="HUD" parent="." unique_id=2063488134 instance=ExtResource("4_i32yi")]
+[node name="HUD" parent="." unique_id=2063488134 node_paths=PackedStringArray("player") instance=ExtResource("4_i32yi")]
+player = NodePath("../Player")
 
 [node name="DiedMessage" parent="." unique_id=334162757 instance=ExtResource("6_i32yi")]
 visible = false

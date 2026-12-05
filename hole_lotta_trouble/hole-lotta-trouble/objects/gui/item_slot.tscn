@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://3pgg8jodt5u5" path="res://objects/gui/item_slot.gd" id="1_slot"]
+[ext_resource type="Texture2D" uid="uid://bvqax3mflg7p3" path="res://assets/gui/panel_wood.png" id="2_wood"]
+[ext_resource type="Texture2D" uid="uid://dxc3ir6heaxnt" path="res://assets/gui/panel_wood_corners.png" id="3_corners"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+texture = ExtResource("2_wood")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_selected"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+texture = ExtResource("3_corners")
+texture_margin_left = 36.0
+texture_margin_top = 36.0
+texture_margin_right = 36.0
+texture_margin_bottom = 36.0
+
+[node name="ItemSlot" type="PanelContainer"]
+custom_minimum_size = Vector2(96, 96)
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_normal")
+script = ExtResource("1_slot")
+normal_style = SubResource("StyleBoxTexture_normal")
+selected_style = SubResource("StyleBoxTexture_selected")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="."]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
