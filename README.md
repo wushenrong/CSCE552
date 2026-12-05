@@ -13,3 +13,14 @@
 ## Game 2
 
 - [Game 2 Design Document](INSERT_LINK_HERE)
+- **Credits & Asset Attributions**
+  - **UI Pack - Adventure** (HUD panels, bars and win marker) — Created by Kenney, CC0  
+    https://kenney.nl/assets/ui-pack-adventure
+  - **Cursor Pack** (tool and hole-fill icons) — Created by Kenney, CC0  
+    https://kenney.nl/assets/cursor-pack
+  - **Input Prompts** (controls hint icons) — Created by Kenney, CC0  
+    https://kenney.nl/assets/input-prompts
+  - **Platformer Pack Remastered** (health heart) — Created by Kenney, CC0  
+    https://kenney.nl/assets/platformer-pack-remastered
+  - **Kenney Fonts** (Kenney Bold, HUD font) — Created by Kenney, CC0  
+    https://kenney.nl/assets/kenney-fonts
