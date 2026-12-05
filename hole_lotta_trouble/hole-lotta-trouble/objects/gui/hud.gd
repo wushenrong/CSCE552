@@ -1,4 +1,3 @@
-class_name HUD
 extends CanvasLayer
 # Player HUD: health, hole fill, tool hotbar, controls hint and damage flash
 
