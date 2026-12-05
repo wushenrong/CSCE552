@@ -63,6 +63,9 @@ func _physics_process(delta: float) -> void:
 
 func respawn(pos: Vector3):
 	position = pos
+	# Speed from the death (a fall or a blast) would hurt or launch the new life
+	velocity = Vector3.ZERO
+	previous_velocity = Vector3.ZERO
 	health = MAX_HEALTH
 	health_changed.emit(health)
 
@@ -77,6 +80,62 @@ func damage(hit_points):
 		return
 
 	$RegenerationWaitTimer.start()
+
+
+# Called by GameWorld.save_game, JSON has no Vector3 so the position is an array
+func get_save_data(fallback_position: Vector3) -> Dictionary:
+	var pos := _save_position(fallback_position)
+
+	return {
+		"position": [pos.x, pos.y, pos.z],
+		"yaw": rotation.y,
+		"pitch": $Head.rotation.x,
+		"health": health,
+	}
+
+
+# Called by GameWorld.load_game when Continue was pressed
+func load_save_data(data: Dictionary) -> void:
+	# Only a hand-edited save has a bad position, the spawn is kept then
+	var pos = data.get("position")
+	if pos is Array and pos.size() == 3:
+		position = Vector3(pos[0], pos[1], pos[2])
+
+	rotation.y = data.get("yaw", rotation.y)
+	$Head.rotation.x = data.get("pitch", $Head.rotation.x)
+
+	# No velocity carries over, so loading never deals fall damage
+	velocity = Vector3.ZERO
+	previous_velocity = Vector3.ZERO
+	reset_physics_interpolation()
+
+	# JSON numbers are floats, and a save made on the death screen comes back alive
+	health = int(data.get("health", MAX_HEALTH))
+	if health <= 0:
+		health = MAX_HEALTH
+	health_changed.emit(health)
+
+	# Regeneration resumes the same way it does after damage
+	if health < MAX_HEALTH:
+		$RegenerationWaitTimer.start()
+
+
+# Saving mid-air would load mid-air with no velocity, skipping fall damage or
+# falling forever after leaving the map, so the save stands on the floor below
+func _save_position(fallback_position: Vector3) -> Vector3:
+	if is_on_floor():
+		return position
+
+	var query := PhysicsRayQueryParameters3D.create(
+		position, position + Vector3.DOWN * 1000.0, collision_mask, [get_rid()]
+	)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+
+	if hit.is_empty():
+		return fallback_position
+
+	# The capsule's origin is its middle, a small gap keeps it out of the floor
+	return hit.position + Vector3.UP * ($CollisionShape3D.shape.height / 2.0 + 0.05)
 
 
 func regenerate_health():

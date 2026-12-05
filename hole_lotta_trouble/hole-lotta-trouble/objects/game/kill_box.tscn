@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://objects/game/kill_box.gd" id="1_kill"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kill"]
+size = Vector3(400, 20, 400)
+
+[node name="KillBox" type="Area3D"]
+collision_layer = 0
+collision_mask = 9
+monitorable = false
+script = ExtResource("1_kill")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_kill")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
