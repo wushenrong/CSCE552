@@ -5,41 +5,91 @@ extends Node3D
 @export var intersection_epsilon: float = 0.0001
 @export var point_merge_tolerance: float = 0.001
 
-@onready var cave_mesh: MeshInstance3D = find_child(
-	"*",
-	true,
-	false
-)
+var cave_meshes: Array[MeshInstance3D] = []
 
 
 func _ready() -> void:
-	if cave_mesh == null:
-		print("ERROR: Could not find Cave Space MeshInstance3D")
-		return
+	find_cave_meshes()
 
-	if cave_mesh.mesh == null:
-		print("ERROR: Cave Space has no mesh resource")
+	if cave_meshes.is_empty():
+		print("ERROR: Could not find any Cave Space MeshInstance3D nodes")
 		return
 
 	if slice_spacing <= 0.0:
 		print("ERROR: Slice spacing must be greater than zero")
 		return
 
-	print("Cave Space mesh loaded")
-	print("Triangle count: ", get_triangle_count(cave_mesh.mesh))
-	print("Mesh bounds: ", cave_mesh.get_aabb())
-	print("CaveSpace mesh global position: ", cave_mesh.global_position)
+	print("")
+	print("========== CAVE SPACE MESH DIAGNOSTICS ==========")
+	print("Cave Space meshes loaded: ", cave_meshes.size())
+
+	for cave_mesh in cave_meshes:
+		if cave_mesh.mesh == null:
+			print("WARNING: Mesh has no resource: ", cave_mesh.name)
+		else:
+			print("-----------------------------------")
+			print("Mesh name: ", cave_mesh.name)
+			print("Mesh type: ", cave_mesh.mesh.get_class())
+			print("Triangle count: ", get_triangle_count(cave_mesh.mesh))
+			print("Local bounds: ", cave_mesh.get_aabb())
+			print("Global position: ", cave_mesh.global_position)
+			print("Global scale: ", cave_mesh.global_transform.basis.get_scale())
+			print("Faces returned: ", cave_mesh.mesh.get_faces().size())
+
+	print("===============================================")
+
+	var bounds = get_world_bounds()
+
+	print("Combined world bounds: ", bounds)
 	print("CaveSpace root global position: ", global_position)
 
 	generate_all_slices()
+
+
+func find_cave_meshes() -> void:
+	cave_meshes.clear()
+
+	var found_meshes = find_children(
+		"*",
+		"MeshInstance3D",
+		true,
+		false
+	)
+
+	for node in found_meshes:
+		if node is MeshInstance3D:
+			if node.mesh != null:
+				cave_meshes.append(node)
 
 
 func get_triangle_count(mesh: Mesh) -> int:
 	return floori(mesh.get_faces().size() / 3.0)
 
 
+func get_world_bounds() -> AABB:
+	var first_bounds = true
+	var combined_bounds = AABB()
+
+	for cave_mesh in cave_meshes:
+		var local_bounds = cave_mesh.get_aabb()
+		var transform = cave_mesh.global_transform
+
+		for x in [local_bounds.position.x, local_bounds.end.x]:
+			for y in [local_bounds.position.y, local_bounds.end.y]:
+				for z in [local_bounds.position.z, local_bounds.end.z]:
+					var world_point = transform * Vector3(x, y, z)
+
+					if first_bounds:
+						combined_bounds = AABB(world_point, Vector3.ZERO)
+						first_bounds = false
+					else:
+						combined_bounds = combined_bounds.expand(world_point)
+
+	return combined_bounds
+
+
 func generate_all_slices() -> void:
-	var bounds = cave_mesh.get_aabb()
+	var bounds = get_world_bounds()
 
 	var min_height = bounds.position.y + slice_edge_margin
 	var max_height = bounds.end.y - slice_edge_margin
@@ -67,40 +117,41 @@ func print_horizontal_slice(
 	slice_height: float,
 	slice_number: int
 ) -> void:
-	var faces = cave_mesh.mesh.get_faces()
-	var plane_y = cave_mesh.global_position.y + slice_height
+	var plane_y = slice_height
 
 	var points: Array[Vector3] = []
 	var segments: Array[Vector2i] = []
 
 	print("")
 	print("========== SLICE ", slice_number, " ==========")
-	print("Slice height: ", slice_height)
 	print("World plane Y: ", plane_y)
 
-	for i in range(0, faces.size(), 3):
-		var a = cave_mesh.to_global(faces[i])
-		var b = cave_mesh.to_global(faces[i + 1])
-		var c = cave_mesh.to_global(faces[i + 2])
+	for cave_mesh in cave_meshes:
+		var faces = cave_mesh.mesh.get_faces()
 
-		var intersections = intersect_triangle_with_plane(
-			a, b, c, plane_y
-		)
+		for i in range(0, faces.size(), 3):
+			var a = cave_mesh.to_global(faces[i])
+			var b = cave_mesh.to_global(faces[i + 1])
+			var c = cave_mesh.to_global(faces[i + 2])
 
-		if intersections.size() == 2:
-			var point_a = find_or_add_point(points, intersections[0])
-			var point_b = find_or_add_point(points, intersections[1])
-
-			if point_a == point_b:
-				continue
-
-			var segment = Vector2i(
-				min(point_a, point_b),
-				max(point_a, point_b)
+			var intersections = intersect_triangle_with_plane(
+				a, b, c, plane_y
 			)
 
-			if not segments.has(segment):
-				segments.append(segment)
+			if intersections.size() == 2:
+				var point_a = find_or_add_point(points, intersections[0])
+				var point_b = find_or_add_point(points, intersections[1])
+
+				if point_a == point_b:
+					continue
+
+				var segment = Vector2i(
+					min(point_a, point_b),
+					max(point_a, point_b)
+				)
+
+				if not segments.has(segment):
+					segments.append(segment)
 
 	print("Unique intersection points: ", points.size())
 	print("Unique intersection segments: ", segments.size())
@@ -124,20 +175,15 @@ func intersect_triangle_with_plane(
 		var start_distance = start.y - plane_y
 		var end_distance = end.y - plane_y
 
-		# Both vertices are on the plane.
-		# Ignore this edge here because its neighboring
-		# triangles will also encounter the same edge.
 		if (
 			abs(start_distance) <= intersection_epsilon
 			and abs(end_distance) <= intersection_epsilon
 		):
 			continue
 
-		# One vertex is on the plane.
 		if abs(start_distance) <= intersection_epsilon:
 			add_unique_point(points, start)
 
-		# The edge crosses the plane.
 		elif (
 			(start_distance < -intersection_epsilon
 				and end_distance > intersection_epsilon)
@@ -152,8 +198,6 @@ func intersect_triangle_with_plane(
 			var intersection = start.lerp(end, weight)
 			add_unique_point(points, intersection)
 
-	# A triangle-plane intersection should produce
-	# exactly two unique points to form a segment.
 	if points.size() != 2:
 		points.clear()
 
@@ -199,7 +243,6 @@ func build_outlines(
 		connections[segment.x].append(i)
 		connections[segment.y].append(i)
 
-	# Connection diagnostics
 	var degree_zero := 0
 	var degree_one := 0
 	var degree_two := 0
@@ -367,11 +410,9 @@ func create_slice_visualization(
 	add_child(visual)
 
 	visual.visible = false
-	visible = true
 
 	visual.position.y = (
-		cave_mesh.global_position.y
-		+ slice_height
+		slice_height
 		- global_position.y
 	)
 
