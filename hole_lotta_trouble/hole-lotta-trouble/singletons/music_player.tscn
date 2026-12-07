@@ -1,4 +1,10 @@
 [gd_scene format=3 uid="uid://cykn35vks5ood"]
 
+[ext_resource type="AudioStream" uid="uid://cmqaijel7yemv" path="res://assets/music/theme_top.ogg" id="1_502t0"]
+[ext_resource type="Script" uid="uid://cbld11qa8k4ht" path="res://singletons/music_player.gd" id="2_ks86s"]
+
 [node name="MusicPlayer" type="AudioStreamPlayer" unique_id=2143292058]
+stream = ExtResource("1_502t0")
+autoplay = true
 bus = &"Music"
+script = ExtResource("2_ks86s")
