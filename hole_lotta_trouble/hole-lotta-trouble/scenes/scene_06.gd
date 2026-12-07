@@ -1,9 +1,7 @@
 extends Control
 
-
 # Sent when Back or ESC closes the menu, so the menu under it can refresh its buttons
 signal closed
-
 
 # Set by the PauseMenu before opening save mode, the main menu has no run to save
 var game_world: Node = null

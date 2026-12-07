@@ -14,7 +14,7 @@ script = ExtResource("1_lkbgj")
 [node name="World" parent="." unique_id=249649759 instance=ExtResource("2_lkbgj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35844803, 0, -0.027297974)
 
-[node name="KillBox" parent="." instance=ExtResource("7_kill")]
+[node name="KillBox" parent="." unique_id=756650466 instance=ExtResource("7_kill")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -48, 0)
 
 [node name="Player" parent="." unique_id=33879716 instance=ExtResource("1_nhmps")]

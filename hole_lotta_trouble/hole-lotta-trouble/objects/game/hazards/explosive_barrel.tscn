@@ -8,7 +8,7 @@ height = 1.5182476
 radius = 0.6611328
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_l3sc4"]
-radius = 2.0
+radius = 3.0
 
 [node name="ExplosiveBarrel" type="RigidBody3D" unique_id=1117228516]
 collision_layer = 8
@@ -32,7 +32,5 @@ collision_mask = 9
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ExplosionRadius" unique_id=1795211653]
 shape = SubResource("SphereShape3D_l3sc4")
-
-[node name="ExplosionSFX" type="AudioStreamPlayer3D" parent="." unique_id=428779799]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

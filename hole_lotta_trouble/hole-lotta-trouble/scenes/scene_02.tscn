@@ -3,11 +3,27 @@
 [ext_resource type="Script" uid="uid://cbhf6vim3132y" path="res://scenes/scene_02.gd" id="1_cd7om"]
 [ext_resource type="PackedScene" uid="uid://drmuo0uqm3vjb" path="res://objects/gui/volume_settings.tscn" id="1_lj1yu"]
 
-[node name="SettingsMenu" type="CanvasLayer" unique_id=2007087505]
+[node name="SettingsMenu" type="Control" unique_id=961393582]
 process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_cd7om")
 
+[node name="Background" type="ColorRect" parent="." unique_id=1656220240]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+
 [node name="SettingsLabel" type="Label" parent="." unique_id=12505127]
+layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 300.0
@@ -18,6 +34,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="VolumeSettings" parent="." unique_id=1355200685 instance=ExtResource("1_lj1yu")]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -31,6 +48,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="BackButton" type="Button" parent="." unique_id=701566133]
+layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0

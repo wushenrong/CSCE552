@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://hdfqgo2m88jr"]
 
 [ext_resource type="Script" uid="uid://3pgg8jodt5u5" path="res://objects/gui/item_slot.gd" id="1_slot"]
 [ext_resource type="Texture2D" uid="uid://bvqax3mflg7p3" path="res://assets/gui/panel_wood.png" id="2_wood"]
@@ -26,7 +26,7 @@ texture_margin_top = 36.0
 texture_margin_right = 36.0
 texture_margin_bottom = 36.0
 
-[node name="ItemSlot" type="PanelContainer"]
+[node name="ItemSlot" type="PanelContainer" unique_id=1258822117]
 custom_minimum_size = Vector2(96, 96)
 size_flags_vertical = 8
 mouse_filter = 2
@@ -35,13 +35,14 @@ script = ExtResource("1_slot")
 normal_style = SubResource("StyleBoxTexture_normal")
 selected_style = SubResource("StyleBoxTexture_selected")
 
-[node name="Icon" type="TextureRect" parent="."]
+[node name="Icon" type="TextureRect" parent="." unique_id=28699142]
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="NameLabel" type="Label" parent="."]
+[node name="NameLabel" type="Label" parent="." unique_id=277655067]
+custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
 horizontal_alignment = 1

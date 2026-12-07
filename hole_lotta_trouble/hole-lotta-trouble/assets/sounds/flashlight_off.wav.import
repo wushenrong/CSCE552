@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dbha8x4uefilo"
-path="res://.godot/imported/flashlight_off.wav-b39f42f0933778b70caa0494da47c603.sample"
+path="res://.godot/imported/flashlight_off.wav-0014eadfd64f0de5c5f8f460df1d8d64.sample"
 
 [deps]
 
-source_file="res://assets/sound_effects/flashlight_off.wav"
-dest_files=["res://.godot/imported/flashlight_off.wav-b39f42f0933778b70caa0494da47c603.sample"]
+source_file="res://assets/sounds/flashlight_off.wav"
+dest_files=["res://.godot/imported/flashlight_off.wav-0014eadfd64f0de5c5f8f460df1d8d64.sample"]
 
 [params]
 

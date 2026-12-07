@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://cxvtd60ihkmvs" path="res://objects/game/tools/pickaxe.tscn" id="5_410g5"]
 [ext_resource type="PackedScene" uid="uid://c58xv8fcckxuf" path="res://objects/game/tools/ladder.tscn" id="6_ar42l"]
 [ext_resource type="PackedScene" uid="uid://d0wt5que3qh1e" path="res://objects/game/tools/shovel.tscn" id="7_k3wig"]
+[ext_resource type="AudioStream" uid="uid://21j5ove4thqh" path="res://assets/sounds/player_hurt.wav" id="8_emep4"]
+[ext_resource type="AudioStream" uid="uid://mg5qqp6p6b62" path="res://assets/sounds/player_walk.wav" id="9_q6njv"]
+[ext_resource type="AudioStream" uid="uid://c38cft663j13x" path="res://assets/sounds/shove.wav" id="10_rdpqn"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7sjoo"]
 
@@ -149,6 +152,21 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, -3.1415925, 0), Vector3(1.5707964, -3.1415927, 0), Vector3(1.5707964, -3.1415927, 0), Vector3(0.8567983, -3.1415927, 0), Vector3(0, -3.1415925, 0)]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SFX/Animation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("10_rdpqn")
+}],
+"times": PackedFloat32Array(0.16666666)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_emep4"]
 _data = {
@@ -195,6 +213,7 @@ player_body = NodePath("../../../..")
 
 [node name="Flashlight" parent="Head/Camera3D/Hand" unique_id=1005849173 instance=ExtResource("4_410g5")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+visible = false
 animation_name = "light"
 
 [node name="Shovel" parent="Head/Camera3D/Hand" unique_id=457291985 node_paths=PackedStringArray("player_body") instance=ExtResource("7_k3wig")]
@@ -214,6 +233,19 @@ visible = false
 
 [node name="AudioListener3D" type="AudioListener3D" parent="Head" unique_id=1480411171]
 
+[node name="SFX" type="Node3D" parent="." unique_id=2069034405]
+
+[node name="Hurt" type="AudioStreamPlayer3D" parent="SFX" unique_id=519331482]
+stream = ExtResource("8_emep4")
+bus = &"SFX"
+
+[node name="Walk" type="AudioStreamPlayer3D" parent="SFX" unique_id=32035893]
+stream = ExtResource("9_q6njv")
+bus = &"SFX"
+
+[node name="Animation" type="AudioStreamPlayer3D" parent="SFX" unique_id=612578859]
+bus = &"SFX"
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=112149706]
 libraries/ = SubResource("AnimationLibrary_emep4")
 
@@ -221,4 +253,5 @@ libraries/ = SubResource("AnimationLibrary_emep4")
 wait_time = 5.0
 one_shot = true
 
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="timeout" from="RegenerationWaitTimer" to="." method="_on_regeneration_wait_timer_timeout"]

@@ -20,6 +20,7 @@ var movement_pause: float = 0.0
 
 
 @onready var head: Node3D = $Head
+@onready var walk_sfx: AudioStreamPlayer3D = $SFX/Walk
 
 
 func _ready() -> void:
@@ -68,6 +69,11 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		velocity.z = move_toward(velocity.z, 0, speed)
 
+	if (velocity.x != 0 or velocity.z != 0) and is_on_floor():
+		if not walk_sfx.playing:
+			_randomize_pitch(walk_sfx)
+			walk_sfx.play()
+
 	previous_velocity = velocity
 
 	move_and_slide()
@@ -83,6 +89,9 @@ func respawn(pos: Vector3):
 
 
 func damage(hit_points):
+	$SFX/Hurt.play()
+	_randomize_pitch($SFX/Hurt, 0.8, 1.2)
+
 	should_regenerate_health = false
 	health = clampi(health - hit_points, 0, MAX_HEALTH)
 	health_changed.emit(health)
@@ -92,6 +101,10 @@ func damage(hit_points):
 		return
 
 	$RegenerationWaitTimer.start()
+
+
+func _randomize_pitch(audio_player: AudioStreamPlayer3D, low: float = 0.7, high: float = 1.5):
+	audio_player.pitch_scale = randf_range(low, high)
 
 
 # Called by GameWorld.save_game, JSON has no Vector3 so the position is an array
@@ -160,3 +173,7 @@ func regenerate_health():
 func _on_regeneration_wait_timer_timeout() -> void:
 	should_regenerate_health = true
 	regenerate_health()
+
+
+func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
+	_randomize_pitch($SFX/Animation)

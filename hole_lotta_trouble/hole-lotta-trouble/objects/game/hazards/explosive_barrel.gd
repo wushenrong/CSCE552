@@ -16,7 +16,9 @@ func _physics_process(_delta: float) -> void:
 
 
 func explode():
-	$ExplosionSFX.play()
+	var explosion_sfx = preload("res://objects/game/hazards/explosion_sfx.tscn").instantiate()
+	get_tree().root.add_child(explosion_sfx)
+	explosion_sfx.play_sfx(position)
 
 	var in_explosion = explosion_radius.get_overlapping_bodies()
 
@@ -57,7 +59,10 @@ func _on_body_entered(body: Node) -> void:
 
 		var impulse = current_point_velocity - previous_point_velocity
 
-		print(impulse.length_squared())
-		if body is Tool and impulse.length_squared() > MINIMUM_IMPULSE_SQUARED:
+		if body is StaticBody3D and impulse.length_squared() > MINIMUM_IMPULSE_SQUARED:
 			explode()
 			break
+
+
+func _on_explosion_sfx_finished() -> void:
+	queue_free()

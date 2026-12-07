@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ct5j0makno3w1" path="res://objects/game/tools/flashlight.gd" id="1_kim1g"]
 [ext_resource type="PackedScene" uid="uid://crlf35ynxr83i" path="res://assets/models/flashlight.gltf" id="1_v3h2o"]
-[ext_resource type="AudioStream" uid="uid://c8y8dniee4oo4" path="res://assets/sound_effects/flashlight_on.wav" id="3_ll8tb"]
-[ext_resource type="AudioStream" uid="uid://dbha8x4uefilo" path="res://assets/sound_effects/flashlight_off.wav" id="4_62ora"]
+[ext_resource type="AudioStream" uid="uid://c8y8dniee4oo4" path="res://assets/sounds/flashlight_on.wav" id="3_ll8tb"]
+[ext_resource type="AudioStream" uid="uid://dbha8x4uefilo" path="res://assets/sounds/flashlight_off.wav" id="4_62ora"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ll8tb"]
 size = Vector3(0.47668457, 0.47109985, 0.8345394)

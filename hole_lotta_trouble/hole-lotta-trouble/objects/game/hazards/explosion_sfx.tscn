@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cas3xm74jt0gc"]
+
+[ext_resource type="AudioStream" uid="uid://2o3w7862aug" path="res://assets/sounds/explosion.wav" id="1_qmyhw"]
+[ext_resource type="Script" uid="uid://cui0vadj12cnu" path="res://objects/game/hazards/explosion_sfx.gd" id="2_sf2xm"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_l3sc4"]
+radius = 5.0
+
+[node name="ExplosionSFX" type="Area3D" unique_id=1998342607]
+collision_layer = 0
+collision_mask = 0
+reverb_bus_enabled = true
+reverb_bus_name = &"Barrel"
+reverb_bus_amount = 0.5
+reverb_bus_uniformity = 0.3
+script = ExtResource("2_sf2xm")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=330768685]
+stream = ExtResource("1_qmyhw")
+bus = &"Barrel"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=926384760]
+shape = SubResource("SphereShape3D_l3sc4")
+
+[connection signal="finished" from="AudioStreamPlayer3D" to="." method="_on_audio_stream_player_3d_finished"]
