@@ -38,67 +38,67 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.698, 21.5, -10.242)
 
 [node name="TerrainDemo" parent="." unique_id=1142234527 groups=["diggable_terrain"] instance=ExtResource("3_j2yj6")]
 
-[node name="FirstDirtFill" parent="TerrainDemo" index="0" unique_id=1289413849 groups=["diggable_terrain"]]
+[node name="FirstDirtFill" parent="TerrainDemo" index="0" unique_id=112085357 groups=["diggable_terrain"]]
 
 [node name="StaticBody3D" parent="TerrainDemo/FirstDirtFill" index="0" unique_id=1085753982 groups=["diggable_terrain"]]
 
 [node name="CollisionShape3D" parent="TerrainDemo/FirstDirtFill/StaticBody3D" index="0" unique_id=635658172 groups=["diggable_terrain"]]
 
-[node name="GrassLayer" parent="TerrainDemo" index="1" unique_id=1940002607 groups=["diggable_terrain"]]
+[node name="GrassLayer" parent="TerrainDemo" index="1" unique_id=1439055962 groups=["diggable_terrain"]]
 
 [node name="StaticBody3D" parent="TerrainDemo/GrassLayer" index="0" unique_id=1856430038 groups=["diggable_terrain"]]
 
 [node name="CollisionShape3D" parent="TerrainDemo/GrassLayer/StaticBody3D" index="0" unique_id=1124896608 groups=["diggable_terrain"]]
 
-[node name="Pipe1" parent="TerrainDemo" index="2" unique_id=1014494314 groups=["diggable_terrain"]]
+[node name="Pipe1" parent="TerrainDemo" index="2" unique_id=514037788 groups=["diggable_terrain"]]
 
 [node name="StaticBody3D" parent="TerrainDemo/Pipe1" index="0" unique_id=719467391 groups=["diggable_terrain"]]
 
 [node name="CollisionShape3D" parent="TerrainDemo/Pipe1/StaticBody3D" index="0" unique_id=1609938074 groups=["diggable_terrain"]]
 
-[node name="Pipe2" parent="TerrainDemo" index="3" unique_id=513434553 groups=["diggable_terrain"]]
+[node name="Pipe2" parent="TerrainDemo" index="3" unique_id=2145882022 groups=["diggable_terrain"]]
 
 [node name="StaticBody3D" parent="TerrainDemo/Pipe2" index="0" unique_id=1141615814 groups=["diggable_terrain"]]
 
 [node name="CollisionShape3D" parent="TerrainDemo/Pipe2/StaticBody3D" index="0" unique_id=34107470 groups=["diggable_terrain"]]
 
-[node name="SecondDirtFill" parent="TerrainDemo" index="4" unique_id=890367359 groups=["diggable_terrain"]]
+[node name="SecondDirtFill" parent="TerrainDemo" index="4" unique_id=656254338 groups=["diggable_terrain"]]
 
 [node name="StaticBody3D" parent="TerrainDemo/SecondDirtFill" index="0" unique_id=813584904 groups=["diggable_terrain"]]
 
 [node name="CollisionShape3D" parent="TerrainDemo/SecondDirtFill/StaticBody3D" index="0" unique_id=1689886925 groups=["diggable_terrain"]]
 
-[node name="StoneObst_1" parent="TerrainDemo" index="5" unique_id=1589132748 groups=["diggable_terrain"]]
+[node name="StoneObst_1" parent="TerrainDemo" index="5" unique_id=902865202 groups=["diggable_terrain"]]
 
 [node name="StaticBody3D" parent="TerrainDemo/StoneObst_1" index="0" unique_id=346782535 groups=["diggable_terrain"]]
 
 [node name="CollisionShape3D" parent="TerrainDemo/StoneObst_1/StaticBody3D" index="0" unique_id=1328446124 groups=["diggable_terrain"]]
 
-[node name="StoneObst_2" parent="TerrainDemo" index="6" unique_id=443517750 groups=["diggable_terrain"]]
+[node name="StoneObst_2" parent="TerrainDemo" index="6" unique_id=1884684554 groups=["diggable_terrain"]]
 
 [node name="StaticBody3D" parent="TerrainDemo/StoneObst_2" index="0" unique_id=1584739099 groups=["diggable_terrain"]]
 
 [node name="CollisionShape3D" parent="TerrainDemo/StoneObst_2/StaticBody3D" index="0" unique_id=100893623 groups=["diggable_terrain"]]
 
-[node name="StoneObst_3" parent="TerrainDemo" index="7" unique_id=125215362 groups=["diggable_terrain"]]
+[node name="StoneObst_3" parent="TerrainDemo" index="7" unique_id=436678859 groups=["diggable_terrain"]]
 
 [node name="StaticBody3D" parent="TerrainDemo/StoneObst_3" index="0" unique_id=1972045600 groups=["diggable_terrain"]]
 
 [node name="CollisionShape3D" parent="TerrainDemo/StoneObst_3/StaticBody3D" index="0" unique_id=1577548793 groups=["diggable_terrain"]]
 
-[node name="SurfaceDirt" parent="TerrainDemo" index="8" unique_id=1566033590 groups=["diggable_terrain"]]
+[node name="SurfaceDirt" parent="TerrainDemo" index="8" unique_id=655736732 groups=["diggable_terrain"]]
 
 [node name="StaticBody3D" parent="TerrainDemo/SurfaceDirt" index="0" unique_id=1658679364 groups=["diggable_terrain"]]
 
 [node name="CollisionShape3D" parent="TerrainDemo/SurfaceDirt/StaticBody3D" index="0" unique_id=168002370 groups=["diggable_terrain"]]
 
-[node name="SurfaceRock" parent="TerrainDemo" index="9" unique_id=1762225718 groups=["diggable_terrain"]]
+[node name="SurfaceRock" parent="TerrainDemo" index="9" unique_id=2082005802 groups=["diggable_terrain"]]
 
 [node name="StaticBody3D" parent="TerrainDemo/SurfaceRock" index="0" unique_id=441198680 groups=["diggable_terrain"]]
 
 [node name="CollisionShape3D" parent="TerrainDemo/SurfaceRock/StaticBody3D" index="0" unique_id=1219177118 groups=["diggable_terrain"]]
 
-[node name="UndergroundDirt" parent="TerrainDemo" index="10" unique_id=1944420467 groups=["diggable_terrain"]]
+[node name="UndergroundDirt" parent="TerrainDemo" index="10" unique_id=1397546478 groups=["diggable_terrain"]]
 
 [node name="StaticBody3D" parent="TerrainDemo/UndergroundDirt" index="0" unique_id=510715862 groups=["diggable_terrain"]]
 

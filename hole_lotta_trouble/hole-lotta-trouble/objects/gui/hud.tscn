@@ -69,7 +69,7 @@ modulate_color = Color(0.45, 0.8, 0.3, 1)
 layer = -1
 script = ExtResource("1_ef0v2")
 
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=685245598]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -79,7 +79,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme = SubResource("Theme_hud")
 
-[node name="DamageFlash" type="TextureRect" parent="Root"]
+[node name="DamageFlash" type="TextureRect" parent="Root" unique_id=1011819912]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -91,7 +91,7 @@ mouse_filter = 2
 texture = SubResource("GradientTexture2D_flash")
 expand_mode = 1
 
-[node name="HealthPanel" type="PanelContainer" parent="Root"]
+[node name="HealthPanel" type="PanelContainer" parent="Root" unique_id=117017716]
 layout_mode = 0
 offset_left = 32.0
 offset_top = 32.0
@@ -99,11 +99,11 @@ offset_right = 32.0
 offset_bottom = 32.0
 mouse_filter = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Root/HealthPanel"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/HealthPanel" unique_id=1776864127]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="HeartIcon" type="TextureRect" parent="Root/HealthPanel/HBoxContainer"]
+[node name="HeartIcon" type="TextureRect" parent="Root/HealthPanel/HBoxContainer" unique_id=2070194427]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_vertical = 4
@@ -112,7 +112,7 @@ texture = ExtResource("6_heart")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="HealthBar" type="ProgressBar" parent="Root/HealthPanel/HBoxContainer"]
+[node name="HealthBar" type="ProgressBar" parent="Root/HealthPanel/HBoxContainer" unique_id=482293777]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(340, 44)
 layout_mode = 2
@@ -123,7 +123,7 @@ theme_override_styles/fill = SubResource("StyleBoxTexture_bar_fill")
 value = 100.0
 show_percentage = false
 
-[node name="HealthLabel" type="Label" parent="Root/HealthPanel/HBoxContainer/HealthBar"]
+[node name="HealthLabel" type="Label" parent="Root/HealthPanel/HBoxContainer/HealthBar" unique_id=143742153]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -135,7 +135,7 @@ text = "100 / 100"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FillPanel" type="PanelContainer" parent="Root"]
+[node name="FillPanel" type="PanelContainer" parent="Root" unique_id=998714070]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -145,17 +145,17 @@ offset_bottom = 32.0
 grow_horizontal = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Root/FillPanel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/FillPanel" unique_id=574900149]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Root/FillPanel/VBoxContainer"]
+[node name="Header" type="HBoxContainer" parent="Root/FillPanel/VBoxContainer" unique_id=622173041]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="FillIcon" type="TextureRect" parent="Root/FillPanel/VBoxContainer/Header"]
+[node name="FillIcon" type="TextureRect" parent="Root/FillPanel/VBoxContainer/Header" unique_id=446913106]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 size_flags_vertical = 4
@@ -164,12 +164,12 @@ texture = ExtResource("7_hole_fill")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="FillLabel" type="Label" parent="Root/FillPanel/VBoxContainer/Header"]
+[node name="FillLabel" type="Label" parent="Root/FillPanel/VBoxContainer/Header" unique_id=704718165]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Hole Filled: 0%"
 
-[node name="FillBar" type="ProgressBar" parent="Root/FillPanel/VBoxContainer"]
+[node name="FillBar" type="ProgressBar" parent="Root/FillPanel/VBoxContainer" unique_id=24165241]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(520, 40)
 layout_mode = 2
@@ -178,7 +178,7 @@ theme_override_styles/background = SubResource("StyleBoxTexture_bar_back")
 theme_override_styles/fill = SubResource("StyleBoxTexture_bar_fill")
 show_percentage = false
 
-[node name="WinMarker" type="Control" parent="Root/FillPanel/VBoxContainer/FillBar"]
+[node name="WinMarker" type="Control" parent="Root/FillPanel/VBoxContainer/FillBar" unique_id=207566239]
 unique_name_in_owner = true
 layout_mode = 1
 anchor_left = 0.9
@@ -190,7 +190,7 @@ offset_right = 3.0
 offset_bottom = -2.0
 mouse_filter = 2
 
-[node name="Line" type="ColorRect" parent="Root/FillPanel/VBoxContainer/FillBar/WinMarker"]
+[node name="Line" type="ColorRect" parent="Root/FillPanel/VBoxContainer/FillBar/WinMarker" unique_id=1536263553]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -200,7 +200,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 0.8, 0.3, 1)
 
-[node name="Star" type="TextureRect" parent="Root/FillPanel/VBoxContainer/FillBar/WinMarker"]
+[node name="Star" type="TextureRect" parent="Root/FillPanel/VBoxContainer/FillBar/WinMarker" unique_id=2073752766]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -215,7 +215,7 @@ texture = ExtResource("8_star")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Hotbar" type="VBoxContainer" parent="Root"]
+[node name="Hotbar" type="VBoxContainer" parent="Root" unique_id=36582583]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -232,25 +232,25 @@ mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 2
 
-[node name="SelectedItemPanel" type="PanelContainer" parent="Root/Hotbar"]
+[node name="SelectedItemPanel" type="PanelContainer" parent="Root/Hotbar" unique_id=231493726]
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 
-[node name="SelectedItemLabel" type="Label" parent="Root/Hotbar/SelectedItemPanel"]
+[node name="SelectedItemLabel" type="Label" parent="Root/Hotbar/SelectedItemPanel" unique_id=1583594688]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
-[node name="ItemSlots" type="HBoxContainer" parent="Root/Hotbar"]
+[node name="ItemSlots" type="HBoxContainer" parent="Root/Hotbar" unique_id=1307943838]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="ControlsPanel" type="PanelContainer" parent="Root"]
+[node name="ControlsPanel" type="PanelContainer" parent="Root" unique_id=1663353378]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -265,17 +265,17 @@ grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Root/ControlsPanel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/ControlsPanel" unique_id=219643927]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="UseHint" type="HBoxContainer" parent="Root/ControlsPanel/VBoxContainer"]
+[node name="UseHint" type="HBoxContainer" parent="Root/ControlsPanel/VBoxContainer" unique_id=1411574601]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Icon" type="TextureRect" parent="Root/ControlsPanel/VBoxContainer/UseHint"]
+[node name="Icon" type="TextureRect" parent="Root/ControlsPanel/VBoxContainer/UseHint" unique_id=220035405]
 custom_minimum_size = Vector2(52, 52)
 layout_mode = 2
 mouse_filter = 2
@@ -283,17 +283,17 @@ texture = ExtResource("9_mouse")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="Root/ControlsPanel/VBoxContainer/UseHint"]
+[node name="Label" type="Label" parent="Root/ControlsPanel/VBoxContainer/UseHint" unique_id=716048567]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Use Tool"
 
-[node name="SwapHint" type="HBoxContainer" parent="Root/ControlsPanel/VBoxContainer"]
+[node name="SwapHint" type="HBoxContainer" parent="Root/ControlsPanel/VBoxContainer" unique_id=453688108]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Icon" type="TextureRect" parent="Root/ControlsPanel/VBoxContainer/SwapHint"]
+[node name="Icon" type="TextureRect" parent="Root/ControlsPanel/VBoxContainer/SwapHint" unique_id=1689211432]
 custom_minimum_size = Vector2(52, 52)
 layout_mode = 2
 mouse_filter = 2
@@ -301,17 +301,17 @@ texture = ExtResource("10_key_f")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="Root/ControlsPanel/VBoxContainer/SwapHint"]
+[node name="Label" type="Label" parent="Root/ControlsPanel/VBoxContainer/SwapHint" unique_id=700224124]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Swap Tool"
 
-[node name="PauseHint" type="HBoxContainer" parent="Root/ControlsPanel/VBoxContainer"]
+[node name="PauseHint" type="HBoxContainer" parent="Root/ControlsPanel/VBoxContainer" unique_id=1600970553]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Icon" type="TextureRect" parent="Root/ControlsPanel/VBoxContainer/PauseHint"]
+[node name="Icon" type="TextureRect" parent="Root/ControlsPanel/VBoxContainer/PauseHint" unique_id=563677149]
 custom_minimum_size = Vector2(52, 52)
 layout_mode = 2
 mouse_filter = 2
@@ -319,7 +319,7 @@ texture = ExtResource("11_key_esc")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="Root/ControlsPanel/VBoxContainer/PauseHint"]
+[node name="Label" type="Label" parent="Root/ControlsPanel/VBoxContainer/PauseHint" unique_id=132923743]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Pause"

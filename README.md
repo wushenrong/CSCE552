@@ -24,8 +24,8 @@
     <https://kenney.nl/assets/platformer-pack-remastered>
   - **Kenney Fonts** (Kenney Bold, HUD font) — Created by Kenney, CC0
     <https://kenney.nl/assets/kenney-fonts>
-  - **Barrel Explosion** - Created by ezerito, CC0
-    <https://freesound.org/people/ezerito/sounds/877853/>
+  - **Barrel Explosion** - Created by JohanDeecke, CC-BY 3.0
+    <https://freesound.org/people/JohanDeecke/sounds/369530/>
   - **Player Hurt** - Created by qubodup, CC-BY 4.0
     <https://freesound.org/people/qubodup/sounds/804615/>
   - **Player Walk** - Created by LittleRobotSoundFactory, CC-BY 4.0
