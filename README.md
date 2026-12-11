@@ -12,7 +12,7 @@
 
 ## Game 2
 
-- [Game 2 Design Document](INSERT_LINK_HERE)
+- [Game 2 Design Document](https://github.com/wushenrong/csce552/wiki/HLT-GDD-and-TDD#1-game-design-document)
 - **Credits & Asset Attributions**
   - **UI Pack - Adventure** (HUD panels, bars and win marker) — Created by Kenney, CC0
     <https://kenney.nl/assets/ui-pack-adventure>

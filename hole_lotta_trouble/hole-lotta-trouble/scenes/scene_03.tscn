@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://5qejiys0ilkd" path="res://scenes/scene_03.gd" id="1_lkbgj"]
 [ext_resource type="PackedScene" uid="uid://0x2kahwaocan" path="res://objects/game/player.tscn" id="1_nhmps"]
 [ext_resource type="PackedScene" uid="uid://jsui30pmpv66" path="res://objects/game/world.tscn" id="2_lkbgj"]
+[ext_resource type="PackedScene" uid="uid://cbtajevgkd187" path="res://objects/game/world/border.tscn" id="3_v1g84"]
 [ext_resource type="PackedScene" uid="uid://b7o42i4t8yae3" path="res://scenes/scene_04.tscn" id="3_ydii0"]
 [ext_resource type="PackedScene" uid="uid://cdnjbcgh8njht" path="res://objects/gui/hud.tscn" id="4_i32yi"]
 [ext_resource type="PackedScene" uid="uid://fy0pnymke0mq" path="res://scenes/scene_05.tscn" id="6_i32yi"]
@@ -14,11 +15,14 @@ script = ExtResource("1_lkbgj")
 [node name="World" parent="." unique_id=249649759 instance=ExtResource("2_lkbgj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35844803, 0, -0.027297974)
 
+[node name="Border" parent="." unique_id=836301883 instance=ExtResource("3_v1g84")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.896496, 0)
+
 [node name="KillBox" parent="." unique_id=756650466 instance=ExtResource("7_kill")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -48, 0)
 
 [node name="Player" parent="." unique_id=33879716 instance=ExtResource("1_nhmps")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22, 0)
 
 [node name="HUD" parent="." unique_id=2063488134 node_paths=PackedStringArray("player") instance=ExtResource("4_i32yi")]
 player = NodePath("../Player")
@@ -31,13 +35,9 @@ visible = false
 game_world = NodePath("..")
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1572093846]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22, 0)
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]
 [connection signal="health_changed" from="Player" to="HUD" method="set_health_label"]
 [connection signal="tool_changed" from="Player" to="HUD" method="set_tool_label"]
 [connection signal="respawned" from="DiedMessage" to="." method="_on_died_message_respawned"]
-
-[editable path="World"]
-[editable path="World/TerrainDemo"]
-[editable path="World/Cavespace"]
