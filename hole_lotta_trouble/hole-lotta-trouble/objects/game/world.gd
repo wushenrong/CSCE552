@@ -9,8 +9,6 @@ func _ready() -> void:
 	print("TerrainDemo found: ", terrain_demo.name)
 	print("Node path: ", terrain_demo.get_path())
 
-	_set_terrain_script(terrain_demo, "FirstDirtFill")
-	_set_terrain_script(terrain_demo, "SecondDirtFill")
 	_set_terrain_script(terrain_demo, "SurfaceDirt")
 	_set_terrain_script(terrain_demo, "UndergroundDirt")
 

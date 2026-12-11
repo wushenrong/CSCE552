@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b8ngsq8mv3e36"]
 
 [ext_resource type="PackedScene" uid="uid://kp8jn18auvyy" path="res://assets/terrain/Terrain GLB exports/Cavespace.glb" id="1_ofl4d"]
+[ext_resource type="Script" uid="uid://c8behk1sfsnmh" path="res://objects/game/cavespace.gd" id="2_xxi8i"]
 
 [node name="Cavespace" unique_id=1579061224 instance=ExtResource("1_ofl4d")]
+script = ExtResource("2_xxi8i")

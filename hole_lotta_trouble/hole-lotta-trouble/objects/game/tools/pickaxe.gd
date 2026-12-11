@@ -32,7 +32,7 @@ func use(animation_player: AnimationPlayer) -> void:
 		if collider is StaticBody3D:
 			var obstacle = collider.get_parent()
 
-			if obstacle.name.begins_with("StoneObst"):
+			if obstacle.name.begins_with("StoneObst") or obstacle.name == "SurfaceRock":
 				print("Pickaxe: Destroying ", obstacle.name)
 				obstacle.queue_free()
 			else:

@@ -37,3 +37,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.1, 0)
 [connection signal="health_changed" from="Player" to="HUD" method="set_health_label"]
 [connection signal="tool_changed" from="Player" to="HUD" method="set_tool_label"]
 [connection signal="respawned" from="DiedMessage" to="." method="_on_died_message_respawned"]
+
+[editable path="World"]
+[editable path="World/TerrainDemo"]
+[editable path="World/Cavespace"]

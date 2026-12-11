@@ -9,41 +9,24 @@ var cave_meshes: Array[MeshInstance3D] = []
 
 
 func _ready() -> void:
+	print("CAVESPACE READY")
 	find_cave_meshes()
 
 	if cave_meshes.is_empty():
-		print("ERROR: Could not find any Cave Space MeshInstance3D nodes")
+		push_error("Could not find any Cave Space MeshInstance3D nodes")
 		return
 
 	if slice_spacing <= 0.0:
-		print("ERROR: Slice spacing must be greater than zero")
+		push_error("Slice spacing must be greater than zero")
 		return
-
-	print("")
-	print("========== CAVE SPACE MESH DIAGNOSTICS ==========")
-	print("Cave Space meshes loaded: ", cave_meshes.size())
 
 	for cave_mesh in cave_meshes:
 		if cave_mesh.mesh == null:
-			print("WARNING: Mesh has no resource: ", cave_mesh.name)
-		else:
-			print("-----------------------------------")
-			print("Mesh name: ", cave_mesh.name)
-			print("Mesh type: ", cave_mesh.mesh.get_class())
-			print("Triangle count: ", get_triangle_count(cave_mesh.mesh))
-			print("Local bounds: ", cave_mesh.get_aabb())
-			print("Global position: ", cave_mesh.global_position)
-			print("Global scale: ", cave_mesh.global_transform.basis.get_scale())
-			print("Faces returned: ", cave_mesh.mesh.get_faces().size())
-
-	print("===============================================")
-
-	var bounds = get_world_bounds()
-
-	print("Combined world bounds: ", bounds)
-	print("CaveSpace root global position: ", global_position)
+			push_warning("Mesh has no resource: " + cave_mesh.name)
 
 	generate_all_slices()
+
+	print("CaveSpace: Initialization complete.")
 
 
 func find_cave_meshes() -> void:
@@ -94,12 +77,6 @@ func generate_all_slices() -> void:
 	var min_height = bounds.position.y + slice_edge_margin
 	var max_height = bounds.end.y - slice_edge_margin
 
-	print("")
-	print("========== GENERATING SLICES ==========")
-	print("Lowest slice: ", min_height)
-	print("Highest slice: ", max_height)
-	print("Slice spacing: ", slice_spacing)
-
 	var height = min_height
 	var slice_number = 0
 
@@ -109,8 +86,7 @@ func generate_all_slices() -> void:
 		height += slice_spacing
 		slice_number += 1
 
-	print("Total slices generated: ", slice_number)
-	print("=======================================")
+	print("CaveSpace: Generated ", slice_number, " slices.")
 
 
 func print_horizontal_slice(
@@ -121,10 +97,6 @@ func print_horizontal_slice(
 
 	var points: Array[Vector3] = []
 	var segments: Array[Vector2i] = []
-
-	print("")
-	print("========== SLICE ", slice_number, " ==========")
-	print("World plane Y: ", plane_y)
 
 	for cave_mesh in cave_meshes:
 		var faces = cave_mesh.mesh.get_faces()
@@ -152,9 +124,6 @@ func print_horizontal_slice(
 
 				if not segments.has(segment):
 					segments.append(segment)
-
-	print("Unique intersection points: ", points.size())
-	print("Unique intersection segments: ", segments.size())
 
 	build_outlines(points, segments, slice_height, slice_number)
 
@@ -243,32 +212,6 @@ func build_outlines(
 		connections[segment.x].append(i)
 		connections[segment.y].append(i)
 
-	var degree_zero := 0
-	var degree_one := 0
-	var degree_two := 0
-	var degree_other := 0
-
-	for i in range(connections.size()):
-		var degree = connections[i].size()
-
-		if degree == 0:
-			degree_zero += 1
-		elif degree == 1:
-			degree_one += 1
-			print("ENDPOINT at ", points[i], " | Connections: ", degree)
-		elif degree == 2:
-			degree_two += 1
-		else:
-			degree_other += 1
-			print("BRANCH at ", points[i], " | Connections: ", degree)
-
-	print("----- CONNECTION DIAGNOSTICS -----")
-	print("Points with 0 connections: ", degree_zero)
-	print("Points with 1 connection: ", degree_one)
-	print("Points with 2 connections: ", degree_two)
-	print("Points with more than 2 connections: ", degree_other)
-	print("----------------------------------")
-
 	var used_segments: Array[bool] = []
 
 	for i in range(segments.size()):
@@ -320,7 +263,6 @@ func build_outlines(
 		outline_number += 1
 
 		if closed:
-			print("Outline ", outline_number, ": CLOSED | Points: ", outline.size())
 			outline.pop_back()
 
 			triangulate_outline(
@@ -329,10 +271,6 @@ func build_outlines(
 				slice_height,
 				slice_number
 			)
-		else:
-			print("Outline ", outline_number, ": OPEN | Points: ", outline.size())
-
-	print("Total outlines found: ", outline_number)
 
 
 func triangulate_outline(
@@ -342,7 +280,7 @@ func triangulate_outline(
 	slice_number: int
 ) -> void:
 	if outline.size() < 3:
-		print("ERROR: Not enough points to triangulate")
+		push_warning("Not enough points to triangulate slice " + str(slice_number))
 		return
 
 	var polygon := PackedVector2Array()
@@ -354,11 +292,8 @@ func triangulate_outline(
 	var triangle_indices = Geometry2D.triangulate_polygon(polygon)
 
 	if triangle_indices.is_empty():
-		print("ERROR: Polygon triangulation failed")
+		push_warning("Polygon triangulation failed for slice " + str(slice_number))
 		return
-
-	print("Polygon vertices: ", polygon.size())
-	print("Interior triangles: ", triangle_indices.size() / 3)
 
 	create_slice_visualization(
 		polygon,
@@ -415,7 +350,3 @@ func create_slice_visualization(
 		slice_height
 		- global_position.y
 	)
-
-	print("Visualization created: ", visual.name)
-	print("Visualization visible: ", visual.is_visible_in_tree())
-	print("Visualization triangles: ", triangle_indices.size() / 3)
