@@ -66,19 +66,19 @@ func add_deposit(target: Vector3) -> void:
 
 	var center := Vector2(target.x, target.z)
 
-	var region_index := find_fill_region(center)
+	var region_index := find_fill_region(center, target.y)
 
 	if region_index >= 0:
 		grow_fill_region(region_index)
 	else:
-		create_fill_region(center)
+		create_fill_region(center, target.y)
 
 	rebuild_fill()
 	update_fill_percentage()
 
 
-func create_fill_region(center: Vector2) -> void:
-	var slice_index := find_lowest_available_slice(center)
+func create_fill_region(center: Vector2, target_height: float) -> void:
+	var slice_index := find_nearest_available_slice(center, target_height)
 
 	if slice_index == -1:
 		print("FillManager: No available space at deposit location.")
@@ -132,32 +132,59 @@ func grow_fill_region(region_index: int) -> void:
 	fill_regions[region_index] = region
 
 
-func find_lowest_available_slice(center: Vector2) -> int:
+func find_nearest_available_slice(center: Vector2, target_height: float) -> int:
 	var best_index := -1
-	var lowest_height := INF
+	var best_distance := INF
+	var max_distance: float = cave_space.slice_spacing * 1.5
 
 	for i in range(cave_space.slice_polygons.size()):
 		var slice: Dictionary = cave_space.slice_polygons[i]
 		var polygon: PackedVector2Array = slice["polygon"]
 		var height: float = slice["height"]
 
-		if Geometry2D.is_point_in_polygon(center, polygon):
-			if height < lowest_height:
-				lowest_height = height
-				best_index = i
+		if not Geometry2D.is_point_in_polygon(center, polygon):
+			continue
+
+		var distance := absf(height - target_height)
+
+		if distance < best_distance:
+			best_distance = distance
+			best_index = i
+
+	if best_distance > max_distance:
+		return -1
 
 	return best_index
 
 
-func find_fill_region(center: Vector2) -> int:
+func find_fill_region(center: Vector2, target_height: float) -> int:
+	var best_index := -1
+	var best_distance := INF
+	var max_distance: float = cave_space.slice_spacing * 1.5
+
 	for i in range(fill_regions.size()):
 		var region: Dictionary = fill_regions[i]
 
+		var base_height: float = region["base_height"]
+		var top_height: float = region["top_height"]
+
+		var distance := 0.0
+
+		if target_height < base_height:
+			distance = base_height - target_height
+		elif target_height > top_height:
+			distance = target_height - top_height
+
+		if distance > max_distance:
+			continue
+
 		for polygon in region["polygons"]:
 			if Geometry2D.is_point_in_polygon(center, polygon):
-				return i
+				if distance < best_distance:
+					best_distance = distance
+					best_index = i
 
-	return -1
+	return best_index
 
 
 func create_circle_polygon(center: Vector2, radius: float) -> PackedVector2Array:
@@ -253,6 +280,7 @@ func dig(world_position: Vector3, _world_normal: Vector3) -> void:
 	update_fill_percentage()
 
 	print("FillManager: Dug fill at ", world_position)
+
 
 func rebuild_fill() -> void:
 	var surface := SurfaceTool.new()
@@ -424,12 +452,11 @@ func polygon_area(polygon: PackedVector2Array) -> float:
 
 func update_fill_percentage() -> void:
 	if hud != null and hud.has_method("set_hole_fill_percent_label"):
-		var displayed_percent = calculate_fill_percentage() * 2.5
+		var displayed_percent = calculate_fill_percentage() * 5.0
 		displayed_percent = minf(displayed_percent, 100.0)
 		hud.set_hole_fill_percent_label(int(displayed_percent))
 
-# Save data for the placed fill: each region's heights, footprint and the cave
-# outline it is clipped to, as plain number arrays so it fits in JSON
+
 func get_save_data() -> Array:
 	var data := []
 
@@ -448,12 +475,10 @@ func get_save_data() -> Array:
 	return data
 
 
-# Rebuilds the fill mesh and its collision from get_save_data's output
 func load_save_data(data: Array) -> void:
 	fill_regions.clear()
 
 	for entry in data:
-		# Only a hand-edited save has a broken region, it is skipped then
 		if not entry is Dictionary or not entry.get("polygons") is Array:
 			continue
 
