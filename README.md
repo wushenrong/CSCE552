@@ -14,6 +14,7 @@
 
 - [Game 2 Design Document](https://github.com/wushenrong/csce552/wiki/HLT-GDD-and-TDD#1-game-design-document)
 - **Credits & Asset Attributions**
+  - **"Hole Lotta Trouble Musical Theme** — Created by Oliver Billian
   - **UI Pack - Adventure** (HUD and menu panels, buttons, banners, bars and win marker) — Created by Kenney, CC0
     <https://kenney.nl/assets/ui-pack-adventure>
   - **Cursor Pack** (tool and hole-fill icons) — Created by Kenney, CC0
