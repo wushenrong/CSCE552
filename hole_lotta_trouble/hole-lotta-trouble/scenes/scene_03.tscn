@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cdnjbcgh8njht" path="res://objects/gui/hud.tscn" id="4_i32yi"]
 [ext_resource type="PackedScene" uid="uid://fy0pnymke0mq" path="res://scenes/scene_05.tscn" id="6_i32yi"]
 [ext_resource type="PackedScene" uid="uid://6h41itbwpmxl" path="res://objects/game/kill_box.tscn" id="7_kill"]
+[ext_resource type="PackedScene" uid="uid://cbtajevgkd187" path="res://objects/game/world/border.tscn" id="8_border"]
 
 [node name="GameWorld" type="Node3D" unique_id=492706145]
 script = ExtResource("1_lkbgj")
@@ -18,11 +19,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35844803, 0, -0.027297974)
 [node name="FillManager" type="Node3D" parent="World" unique_id=2060998105]
 script = ExtResource("3_v1g84")
 
+[node name="Border" parent="." unique_id=836301883 instance=ExtResource("8_border")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.896496, 0)
+
 [node name="KillBox" parent="." unique_id=756650466 instance=ExtResource("7_kill")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -48, 0)
 
 [node name="Player" parent="." unique_id=33879716 instance=ExtResource("1_nhmps")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22, 0)
 
 [node name="HUD" parent="." unique_id=2063488134 node_paths=PackedStringArray("player") instance=ExtResource("4_i32yi")]
 player = NodePath("../Player")
@@ -35,13 +39,9 @@ visible = false
 game_world = NodePath("..")
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1572093846]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22, 0)
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]
 [connection signal="health_changed" from="Player" to="HUD" method="set_health_label"]
 [connection signal="tool_changed" from="Player" to="HUD" method="set_tool_label"]
 [connection signal="respawned" from="DiedMessage" to="." method="_on_died_message_respawned"]
-
-[editable path="World"]
-[editable path="World/TerrainDemo"]
-[editable path="World/Cavespace"]

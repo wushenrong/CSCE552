@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cbtajevgkd187"]
+
+[ext_resource type="PackedScene" uid="uid://d37fkyaaqec4y" path="res://objects/game/world/fence.tscn" id="1_rumd5"]
+
+[node name="Border" type="Node3D" unique_id=836301883]
+
+[node name="Fence" parent="." unique_id=1148688138 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.9317942, 0, -19.58685)
+
+[node name="Fence2" parent="." unique_id=792593424 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.358929, 0, -19.58685)
+
+[node name="Fence3" parent="." unique_id=238414863 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 15.827143, 0, -19.58685)
+
+[node name="Fence4" parent="." unique_id=2058442840 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -16.506664, 0, -19.58685)
+
+[node name="Fence5" parent="." unique_id=1427052565 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -10.079529, 0, -19.58685)
+
+[node name="Fence6" parent="." unique_id=1964901209 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.6113148, 0, -19.58685)
+
+[node name="Fence7" parent="." unique_id=565253368 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -19.94545, 0, -3.3138266)
+
+[node name="Fence8" parent="." unique_id=1685448982 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -19.94545, 0, -9.740962)
+
+[node name="Fence9" parent="." unique_id=339452004 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -19.94545, 0, -16.209175)
+
+[node name="Fence10" parent="." unique_id=1026434139 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -19.945448, 0, 16.12463)
+
+[node name="Fence11" parent="." unique_id=837893919 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -19.94545, 0, 9.697495)
+
+[node name="Fence12" parent="." unique_id=107898843 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -19.94545, 0, 3.2292814)
+
+[node name="Fence13" parent="." unique_id=497820620 instance=ExtResource("1_rumd5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1416092, 0, 19.417894)
+
+[node name="Fence14" parent="." unique_id=327497797 instance=ExtResource("1_rumd5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.568745, 0, 19.417894)
+
+[node name="Fence15" parent="." unique_id=1768799128 instance=ExtResource("1_rumd5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.036957, 0, 19.417894)
+
+[node name="Fence16" parent="." unique_id=405750145 instance=ExtResource("1_rumd5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.296848, 0, 19.41789)
+
+[node name="Fence17" parent="." unique_id=1186008072 instance=ExtResource("1_rumd5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.869713, 0, 19.417892)
+
+[node name="Fence18" parent="." unique_id=1777816264 instance=ExtResource("1_rumd5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4014988, 0, 19.417892)
+
+[node name="Fence19" parent="." unique_id=1595119530 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.629877, 0, 2.843481)
+
+[node name="Fence20" parent="." unique_id=1121062002 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.629877, 0, 9.270617)
+
+[node name="Fence21" parent="." unique_id=818892604 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.629879, 0, 15.738831)
+
+[node name="Fence22" parent="." unique_id=1118947595 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.629873, 0, -16.594976)
+
+[node name="Fence23" parent="." unique_id=1403426208 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.629875, 0, -10.167841)
+
+[node name="Fence24" parent="." unique_id=1079121105 instance=ExtResource("1_rumd5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.629875, 0, -3.699627)

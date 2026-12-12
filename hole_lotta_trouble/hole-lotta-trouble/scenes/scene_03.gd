@@ -15,7 +15,7 @@ func _ready() -> void:
 		load_game(run)
 	else:
 		# A new game starts where respawns do, standing on the ground
-		$Player.position = $SpawnPoint.position
+		$Player.respawn($SpawnPoint.position)
 
 
 func _input(event: InputEvent) -> void:
