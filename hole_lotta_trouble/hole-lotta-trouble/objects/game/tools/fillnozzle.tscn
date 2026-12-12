@@ -2,6 +2,45 @@
 
 [ext_resource type="PackedScene" uid="uid://tetin13w7bu" path="res://assets/models/FillNozzle.glb" id="1_j08tn"]
 [ext_resource type="Script" uid="uid://day7qho0cgj86" path="res://objects/game/tools/fillnozzle.gd" id="1_mdk5v"]
+[ext_resource type="AudioStream" path="res://assets/sounds/fill_dirt_1.wav" id="2_fill1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/fill_dirt_2.wav" id="3_fill2"]
+[ext_resource type="Texture2D" path="res://assets/particles/dirt_01.png" id="4_clump"]
+[ext_resource type="Texture2D" path="res://assets/particles/dirt_03.png" id="5_puff"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fill"]
+random_pitch = 1.15
+streams_count = 2
+stream_0/stream = ExtResource("2_fill1")
+stream_1/stream = ExtResource("3_fill2")
+
+[sub_resource type="StandardMaterial3D" id="Material_clump"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_clump")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_clump"]
+material = SubResource("Material_clump")
+size = Vector2(0.24, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="Material_puff"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_puff")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_puff"]
+material = SubResource("Material_puff")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_puff"]
+colors = PackedColorArray(0.45, 0.32, 0.2, 0.9, 0.45, 0.32, 0.2, 0)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l3sc4"]
 size = Vector3(1.9864502, 1.5593262, 1.5876007)
@@ -20,3 +59,42 @@ disabled = true
 
 [node name="NozzleTip" type="Marker3D" parent="." unique_id=443029718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5857354)
+
+[node name="FillSFX" type="AudioStreamPlayer3D" parent="."]
+top_level = true
+stream = SubResource("AudioStreamRandomizer_fill")
+bus = &"SFX"
+
+[node name="SprayParticles" type="CPUParticles3D" parent="."]
+top_level = true
+emitting = false
+amount = 36
+one_shot = true
+explosiveness = 0.5
+mesh = SubResource("QuadMesh_clump")
+spread = 6.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.6
+scale_amount_max = 1.3
+color = Color(0.4, 0.27, 0.16, 1)
+
+[node name="ImpactParticles" type="CPUParticles3D" parent="."]
+top_level = true
+emitting = false
+amount = 16
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.9
+mesh = SubResource("QuadMesh_puff")
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.6
+gravity = Vector3(0, -2, 0)
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.7
+scale_amount_max = 1.4
+scale_amount_curve = SubResource("Curve_shrink")
+color_ramp = SubResource("Gradient_puff")

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://fy0pnymke0mq"]
 
 [ext_resource type="Script" uid="uid://ca1uwwrom0pmu" path="res://scenes/scene_05.gd" id="1_27ive"]
+[ext_resource type="Texture2D" uid="uid://d30cois6tbgl2" path="res://assets/gui/menu/banner.png" id="m_banner"]
+[ext_resource type="Texture2D" uid="uid://dks3rcyfyk4e7" path="res://assets/gui/menu/pattern_stripes.png" id="m_pattern"]
 
 [node name="DiedMessage" type="Control" unique_id=1635845300]
 layout_mode = 3
@@ -18,17 +20,47 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+color = Color(0.2, 0.06, 0.05, 1)
+
+[node name="Pattern" type="TextureRect" parent="." unique_id=711989995]
+modulate = Color(1, 0.85, 0.6, 0.12)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("m_pattern")
+stretch_mode = 1
+
+[node name="TitleBanner" type="TextureRect" parent="." unique_id=1173466258]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 54.0
+offset_right = 450.0
+offset_bottom = 279.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("m_banner")
+expand_mode = 1
 
 [node name="DiedLabel" type="Label" parent="." unique_id=2023021065]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 88.0
+offset_left = 533.0
+offset_top = 108.0
+offset_right = -533.0
+offset_bottom = 210.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 128
+theme_override_font_sizes/font_size = 56
 text = "You Died"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="RespawnButton" type="Button" parent="." unique_id=1943637555]
 layout_mode = 1

@@ -2,14 +2,23 @@
 
 [ext_resource type="PackedScene" uid="uid://8f8ejrg77cdm" path="res://assets/models/ladder.glb" id="1_niuly"]
 [ext_resource type="Script" uid="uid://gs3ywm42s7po" path="res://objects/game/tools/ladder.gd" id="1_pq1mj"]
+[ext_resource type="AudioStream" path="res://assets/sounds/ladder_place_1.wav" id="2_place1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/ladder_place_2.wav" id="3_place2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l3sc4"]
 size = Vector3(0.50305176, 2.0089417, 0.04534912)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_place"]
+random_pitch = 1.1
+streams_count = 2
+stream_0/stream = ExtResource("2_place1")
+stream_1/stream = ExtResource("3_place2")
 
 [node name="Ladder" type="StaticBody3D" unique_id=106261888]
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_pq1mj")
+repeat_on_hold = false
 
 [node name="LadderModel" parent="." unique_id=11771367 instance=ExtResource("1_niuly")]
 
@@ -17,3 +26,8 @@ script = ExtResource("1_pq1mj")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0006713867, 1.0016937, -0.00039672852)
 shape = SubResource("BoxShape3D_l3sc4")
 disabled = true
+
+[node name="PlaceSFX" type="AudioStreamPlayer3D" parent="."]
+top_level = true
+stream = SubResource("AudioStreamRandomizer_place")
+bus = &"SFX"

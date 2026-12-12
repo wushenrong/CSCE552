@@ -12,11 +12,17 @@ const OLD_SAVE_FILE = "user://savegame.save"
 const OLD_TEMP_FILE = "user://savegame.save.tmp"
 const OLD_SAVE_VERSION = 2
 
+# The autosave takes the run's save name, or this when the run was never named
+const NEW_SAVE_NAME = "New Save"
+# What autosaves were called before they took the run's name
+const OLD_AUTOSAVE_NAME = "Autosave"
+
 
 # Filled by set_pending_slot, picked up once by the GameWorld when it starts
 var pending_run := {}
 
-# Where the current run was loaded from or last saved to, so the save menu can prefill the name
+# Where the current run was loaded from or last saved to, so the save menu can prefill the name.
+# current_slot is never the autosave, current_name is the run's name wherever it came from
 var current_slot := ""
 var current_name := ""
 
@@ -24,6 +30,11 @@ var current_name := ""
 func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
 	_migrate_old_save()
+
+
+# The name the autosave is written under
+func run_name() -> String:
+	return current_name if current_name != "" else NEW_SAVE_NAME
 
 
 # Called by the main and pause menus to enable Continue and Load
@@ -67,10 +78,11 @@ func save_slot(slot: String, run: Dictionary, save_name: String) -> bool:
 		"run": run,
 	})
 
-	# The autosave is not a name the player picked, so it isn't offered back to them
-	if saved and slot != "autosave":
-		current_slot = slot
+	# The autosave slot isn't picked by the player, so it isn't offered back to them
+	if saved:
 		current_name = save_name
+		if slot != "autosave":
+			current_slot = slot
 
 	return saved
 
@@ -80,11 +92,11 @@ func set_pending_slot(slot: String) -> void:
 	var data := _load_slot(slot)
 	pending_run = data.get("run", {})
 
-	if slot != "autosave" and not data.is_empty():
-		current_slot = slot
-		current_name = data["name"]
-	else:
-		current_slot = ""
+	current_slot = slot if slot != "autosave" and not data.is_empty() else ""
+	current_name = data.get("name", "")
+
+	# Older autosaves were all called "Autosave", the next one names the run fresh
+	if current_name == OLD_AUTOSAVE_NAME:
 		current_name = ""
 
 
@@ -198,7 +210,7 @@ func _migrate_old_save() -> void:
 
 		_write_slot("autosave", {
 			"version": SAVE_VERSION,
-			"name": "Autosave",
+			"name": NEW_SAVE_NAME,
 			# The old format had no date, the file's own time is the closest match
 			"saved_at": FileAccess.get_modified_time(path),
 			"run": data["run"],

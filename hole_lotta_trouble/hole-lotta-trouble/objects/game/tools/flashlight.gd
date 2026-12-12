@@ -12,3 +12,8 @@ func use(animation_player: AnimationPlayer) -> void:
 	else:
 		light.hide()
 		$FlashlightSFX/FlashlightOff.play()
+
+
+# Works anywhere, so the target doesn't matter
+func get_action(_target: Dictionary) -> String:
+	return "Turn Off" if light.visible else "Turn On"

@@ -222,9 +222,10 @@ visible = false
 player_body = NodePath("../../../..")
 animation_name = "shove"
 
-[node name="Pickaxe" parent="Head/Camera3D/Hand" unique_id=274993237 instance=ExtResource("5_410g5")]
+[node name="Pickaxe" parent="Head/Camera3D/Hand" unique_id=274993237 node_paths=PackedStringArray("player_body") instance=ExtResource("5_410g5")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.2, -0.2, 0)
 visible = false
+player_body = NodePath("../../../..")
 animation_name = "mine"
 
 [node name="Ladder" parent="Head/Camera3D/Hand" unique_id=106261888 instance=ExtResource("6_ar42l")]

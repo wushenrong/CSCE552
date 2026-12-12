@@ -1,0 +1,347 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://objects/gui/controls_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://d30cois6tbgl2" path="res://assets/gui/menu/banner.png" id="m_banner"]
+[ext_resource type="Texture2D" uid="uid://cvhs6vs2rpqaw" path="res://assets/gui/menu/panel_frame.png" id="m_frame"]
+[ext_resource type="Script" uid="uid://mdq8v8webjhx" path="res://objects/gui/menu_frame.gd" id="m_frame_script"]
+[ext_resource type="Texture2D" uid="uid://dks3rcyfyk4e7" path="res://assets/gui/menu/pattern_stripes.png" id="m_pattern"]
+[ext_resource type="Texture2D" path="res://assets/gui/prompts/key_a.png" id="p_key_a"]
+[ext_resource type="Texture2D" path="res://assets/gui/prompts/key_d.png" id="p_key_d"]
+[ext_resource type="Texture2D" path="res://assets/gui/prompts/key_escape.png" id="p_key_escape"]
+[ext_resource type="Texture2D" path="res://assets/gui/prompts/key_f.png" id="p_key_f"]
+[ext_resource type="Texture2D" path="res://assets/gui/prompts/key_g.png" id="p_key_g"]
+[ext_resource type="Texture2D" path="res://assets/gui/prompts/key_r.png" id="p_key_r"]
+[ext_resource type="Texture2D" path="res://assets/gui/prompts/key_s.png" id="p_key_s"]
+[ext_resource type="Texture2D" path="res://assets/gui/prompts/key_space.png" id="p_key_space"]
+[ext_resource type="Texture2D" path="res://assets/gui/prompts/key_w.png" id="p_key_w"]
+[ext_resource type="Texture2D" path="res://assets/gui/prompts/mouse_left.png" id="p_mouse_left"]
+[ext_resource type="Texture2D" path="res://assets/gui/prompts/mouse_move.png" id="p_mouse_move"]
+[ext_resource type="Texture2D" path="res://assets/gui/prompts/mouse_scroll.png" id="p_mouse_scroll"]
+
+[node name="ControlsMenu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.17, 0.11, 0.07, 1)
+
+[node name="Pattern" type="TextureRect" parent="."]
+modulate = Color(1, 0.85, 0.6, 0.12)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("m_pattern")
+stretch_mode = 1
+
+[node name="TitleBanner" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 54.0
+offset_right = 450.0
+offset_bottom = 279.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("m_banner")
+expand_mode = 1
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 543.0
+offset_top = 104.0
+offset_right = -538.0
+offset_bottom = 214.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 56
+text = "Controls"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Frame" type="NinePatchRect" parent="." node_paths=PackedStringArray("target")]
+process_mode = 3
+layout_mode = 0
+texture = ExtResource("m_frame")
+patch_margin_left = 40
+patch_margin_top = 40
+patch_margin_right = 40
+patch_margin_bottom = 40
+script = ExtResource("m_frame_script")
+target = NodePath("../VBoxContainer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
+offset_top = 300.0
+offset_right = 420.0
+offset_bottom = 1000.0
+grow_horizontal = 2
+theme_override_constants/separation = 6
+
+[node name="MoveRow" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Action" type="Label" parent="VBoxContainer/MoveRow"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Move"
+vertical_alignment = 1
+
+[node name="Keys" type="HBoxContainer" parent="VBoxContainer/MoveRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="key_w" type="TextureRect" parent="VBoxContainer/MoveRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_key_w")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="key_a" type="TextureRect" parent="VBoxContainer/MoveRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_key_a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="key_s" type="TextureRect" parent="VBoxContainer/MoveRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_key_s")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="key_d" type="TextureRect" parent="VBoxContainer/MoveRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_key_d")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LookRow" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Action" type="Label" parent="VBoxContainer/LookRow"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Look"
+vertical_alignment = 1
+
+[node name="Keys" type="HBoxContainer" parent="VBoxContainer/LookRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="mouse_move" type="TextureRect" parent="VBoxContainer/LookRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_mouse_move")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="JumpRow" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Action" type="Label" parent="VBoxContainer/JumpRow"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Jump"
+vertical_alignment = 1
+
+[node name="Keys" type="HBoxContainer" parent="VBoxContainer/JumpRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="key_space" type="TextureRect" parent="VBoxContainer/JumpRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_key_space")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClimbRow" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Action" type="Label" parent="VBoxContainer/ClimbRow"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Climb Ladder"
+vertical_alignment = 1
+
+[node name="Keys" type="HBoxContainer" parent="VBoxContainer/ClimbRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="key_w" type="TextureRect" parent="VBoxContainer/ClimbRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_key_w")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="key_space" type="TextureRect" parent="VBoxContainer/ClimbRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_key_space")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="JumpOffRow" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Action" type="Label" parent="VBoxContainer/JumpOffRow"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Jump Off Top"
+vertical_alignment = 1
+
+[node name="Keys" type="HBoxContainer" parent="VBoxContainer/JumpOffRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="key_space" type="TextureRect" parent="VBoxContainer/JumpOffRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_key_space")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UseToolRow" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Action" type="Label" parent="VBoxContainer/UseToolRow"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Use Tool"
+vertical_alignment = 1
+
+[node name="Keys" type="HBoxContainer" parent="VBoxContainer/UseToolRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="mouse_left" type="TextureRect" parent="VBoxContainer/UseToolRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_mouse_left")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ChangeToolRow" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Action" type="Label" parent="VBoxContainer/ChangeToolRow"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Change Tool"
+vertical_alignment = 1
+
+[node name="Keys" type="HBoxContainer" parent="VBoxContainer/ChangeToolRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="key_f" type="TextureRect" parent="VBoxContainer/ChangeToolRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_key_f")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="key_g" type="TextureRect" parent="VBoxContainer/ChangeToolRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_key_g")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="mouse_scroll" type="TextureRect" parent="VBoxContainer/ChangeToolRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_mouse_scroll")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResetRow" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Action" type="Label" parent="VBoxContainer/ResetRow"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Reset"
+vertical_alignment = 1
+
+[node name="Keys" type="HBoxContainer" parent="VBoxContainer/ResetRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="key_r" type="TextureRect" parent="VBoxContainer/ResetRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_key_r")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PauseRow" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Action" type="Label" parent="VBoxContainer/PauseRow"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Pause"
+vertical_alignment = 1
+
+[node name="Keys" type="HBoxContainer" parent="VBoxContainer/PauseRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="key_escape" type="TextureRect" parent="VBoxContainer/PauseRow/Keys"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("p_key_escape")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BackButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Back"
+
+[connection signal="pressed" from="VBoxContainer/BackButton" to="." method="close"]

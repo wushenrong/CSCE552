@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dhjlitsv6by26" path="res://scenes/scene_01.gd" id="1_7jrgq"]
 [ext_resource type="PackedScene" uid="uid://d15jhbrbk0q5y" path="res://scenes/scene_06.tscn" id="2_s6m4v"]
+[ext_resource type="Texture2D" path="res://assets/gui/menu/banner.png" id="m_banner"]
+[ext_resource type="Texture2D" path="res://assets/gui/menu/pattern_stripes.png" id="m_pattern"]
+[ext_resource type="Texture2D" path="res://assets/gui/menu/panel_frame.png" id="m_frame"]
+[ext_resource type="Script" path="res://objects/gui/menu_frame.gd" id="m_frame_script"]
 
 [node name="MainMenu" type="Control" unique_id=1659887130]
 layout_mode = 3
@@ -12,17 +16,67 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7jrgq")
 
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.17, 0.11, 0.07, 1)
+
+[node name="Pattern" type="TextureRect" parent="."]
+modulate = Color(1, 0.85, 0.6, 0.12)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("m_pattern")
+stretch_mode = 1
+
+[node name="TitleBanner" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -650.0
+offset_top = 8
+offset_right = 650.0
+offset_bottom = 333
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("m_banner")
+expand_mode = 1
+
 [node name="TitleLabel" type="Label" parent="." unique_id=1998564945]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 50.0
-offset_bottom = 250.0
+offset_left = 10.0
+offset_right = 10.0
+offset_top = 63.0
+offset_bottom = 263.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 128
+theme_override_font_sizes/font_size = 56
 text = "Hole Lotta Trouble"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Frame" type="NinePatchRect" parent="." node_paths=PackedStringArray("target")]
+process_mode = 3
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("m_frame")
+patch_margin_left = 40
+patch_margin_top = 40
+patch_margin_right = 40
+patch_margin_bottom = 40
+script = ExtResource("m_frame_script")
+target = NodePath("../VBoxContainer")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1062815448]
 layout_mode = 1
@@ -32,9 +86,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -250.0
-offset_top = -202.0
+offset_top = -152.0
 offset_right = 250.0
-offset_bottom = 357.0
+offset_bottom = 407.0
 grow_horizontal = 2
 grow_vertical = 2
 

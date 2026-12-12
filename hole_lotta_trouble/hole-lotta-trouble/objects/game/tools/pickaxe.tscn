@@ -2,6 +2,22 @@
 
 [ext_resource type="Script" uid="uid://qd4qdmre5o7e" path="res://objects/game/tools/pickaxe.gd" id="1_5weoe"]
 [ext_resource type="PackedScene" uid="uid://ofddl37iyv25" path="res://assets/models/pickaxe.glb" id="1_gptnf"]
+[ext_resource type="AudioStream" path="res://assets/sounds/pickaxe_swing_1.wav" id="2_swing1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/pickaxe_swing_2.wav" id="3_swing2"]
+[ext_resource type="AudioStream" path="res://assets/sounds/pickaxe_hit_stone_1.wav" id="5_hit1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/pickaxe_hit_stone_2.wav" id="6_hit2"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_swing"]
+random_pitch = 1.15
+streams_count = 2
+stream_0/stream = ExtResource("2_swing1")
+stream_1/stream = ExtResource("3_swing2")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hit"]
+random_pitch = 1.1
+streams_count = 2
+stream_0/stream = ExtResource("5_hit1")
+stream_1/stream = ExtResource("6_hit2")
 
 [node name="Pickaxe" type="AnimatableBody3D" unique_id=1652429688]
 collision_layer = 4
@@ -15,3 +31,12 @@ script = ExtResource("1_5weoe")
 depth = 0.12
 disabled = true
 polygon = PackedVector2Array(-0.31660098, 0.87696713, -0.17930426, 0.9154772, -0.043443628, 0.93067497, -0.050937865, -0.002771575, 0.051936578, -0.0059369393, 0.04497409, 0.93019766, 0.17482077, 0.9171516, 0.3099001, 0.8785504, 0.23677175, 0.95733595, 0.10821464, 1.0206634, 0.0015255376, 1.0393791, -0.12739943, 1.0142639, -0.2186515, 0.9673821)
+
+[node name="SwingSFX" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("AudioStreamRandomizer_swing")
+bus = &"SFX"
+
+[node name="HitSFX" type="AudioStreamPlayer3D" parent="."]
+top_level = true
+stream = SubResource("AudioStreamRandomizer_hit")
+bus = &"SFX"

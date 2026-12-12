@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://8f8ejrg77cdm" path="res://assets/models/ladder.glb" id="1_model"]
+[ext_resource type="Script" uid="uid://dsg4npndywt7j" path="res://objects/game/tools/placed_ladder.gd" id="2_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ladder"]
+size = Vector3(0.50305176, 2.0089417, 0.04534912)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_climb"]
+size = Vector3(0.9, 2.4, 1.2)
+
+[node name="PlacedLadder" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_script")
+
+[node name="LadderModel" parent="." instance=ExtResource("1_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0006713867, 1.0016937, -0.00039672852)
+shape = SubResource("BoxShape3D_ladder")
+
+[node name="ClimbArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClimbArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_climb")
+
+[connection signal="body_entered" from="ClimbArea" to="." method="_on_climb_area_body_entered"]
+[connection signal="body_exited" from="ClimbArea" to="." method="_on_climb_area_body_exited"]

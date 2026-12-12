@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://ddh07p1tnqtop" path="res://scenes/scene_04.gd" id="1_k4vnl"]
 [ext_resource type="PackedScene" uid="uid://d15jhbrbk0q5y" path="res://scenes/scene_06.tscn" id="2_s6m4v"]
+[ext_resource type="PackedScene" path="res://objects/gui/controls_menu.tscn" id="3_controls"]
+[ext_resource type="Texture2D" uid="uid://d30cois6tbgl2" path="res://assets/gui/menu/banner.png" id="m_banner"]
+[ext_resource type="Texture2D" uid="uid://cvhs6vs2rpqaw" path="res://assets/gui/menu/panel_frame.png" id="m_frame"]
+[ext_resource type="Script" uid="uid://mdq8v8webjhx" path="res://objects/gui/menu_frame.gd" id="m_frame_script"]
+[ext_resource type="Texture2D" uid="uid://dks3rcyfyk4e7" path="res://assets/gui/menu/pattern_stripes.png" id="m_pattern"]
 
 [node name="PauseMenu" type="Control" unique_id=1887700389]
 process_mode = 2
@@ -20,18 +25,58 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+color = Color(0.17, 0.11, 0.07, 1)
+
+[node name="Pattern" type="TextureRect" parent="." unique_id=1380787209]
+modulate = Color(1, 0.85, 0.6, 0.12)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("m_pattern")
+stretch_mode = 1
+
+[node name="TitleBanner" type="TextureRect" parent="." unique_id=1572566748]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 54.0
+offset_right = 450.0
+offset_bottom = 279.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("m_banner")
+expand_mode = 1
 
 [node name="PausedLabel" type="Label" parent="." unique_id=1598012286]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 300.0
+offset_left = 540.0
+offset_top = 104.0
+offset_right = -535.0
+offset_bottom = 215.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 128
+theme_override_font_sizes/font_size = 56
 text = "Paused"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Frame" type="NinePatchRect" parent="." unique_id=35720487 node_paths=PackedStringArray("target")]
+process_mode = 3
+layout_mode = 0
+texture = ExtResource("m_frame")
+patch_margin_left = 40
+patch_margin_top = 40
+patch_margin_right = 40
+patch_margin_bottom = 40
+script = ExtResource("m_frame_script")
+target = NodePath("../VBoxContainer")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=905966876]
 layout_mode = 1
@@ -41,9 +86,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -250.0
-offset_top = -260.0
+offset_top = -205.0
 offset_right = 250.0
-offset_bottom = 260.0
+offset_bottom = 415.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -51,17 +96,21 @@ grow_vertical = 2
 layout_mode = 2
 text = "Settings"
 
+[node name="ControlsButton" type="Button" parent="VBoxContainer" unique_id=1508800335]
+layout_mode = 2
+text = "Controls"
+
 [node name="LoadSaveButton" type="Button" parent="VBoxContainer" unique_id=1019024926]
 layout_mode = 2
 text = "Load Save"
 
 [node name="SaveGameButton" type="Button" parent="VBoxContainer" unique_id=1097209934]
 layout_mode = 2
-text = "Save Game"
+text = "Save"
 
 [node name="SaveButton" type="Button" parent="VBoxContainer" unique_id=400887588]
 layout_mode = 2
-text = "Save & Exit"
+text = "Save and Exit"
 
 [node name="BackButton" type="Button" parent="VBoxContainer" unique_id=758139473]
 layout_mode = 2
@@ -71,7 +120,12 @@ text = "Back"
 visible = false
 layout_mode = 1
 
+[node name="ControlsMenu" parent="." unique_id=920839124 instance=ExtResource("3_controls")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/ControlsButton" to="." method="_on_controls_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/LoadSaveButton" to="." method="_on_load_save_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/SaveGameButton" to="." method="_on_save_game_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]

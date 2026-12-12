@@ -1,6 +1,10 @@
 class_name HUD
 extends CanvasLayer
-# Player HUD: health, hole fill, tool hotbar, controls hint and damage flash
+# Player HUD: health, hole fill, target info, tool hotbar and damage flash
+# (the controls list lives in the pause menu)
+
+# The fill reached win_fill_percentage, sent each time it climbs back over it
+signal fill_goal_reached(fill_percent: int)
 
 const HEALTH_HIGH_COLOR := Color(0.45, 0.8, 0.3)
 const HEALTH_MEDIUM_COLOR := Color(0.95, 0.75, 0.2)
@@ -12,6 +16,11 @@ const DEFAULT_MAX_HEALTH = 100
 const FILL_COLOR := Color(0.85, 0.6, 0.35)
 const FILL_WIN_COLOR := Color(1, 0.8, 0.3)
 const TEXT_COLOR := Color(1, 0.96, 0.88)
+
+# Target box: whether the tool in hand works on what the player looks at
+const USABLE_COLOR := Color(0.55, 0.9, 0.4)
+const UNUSABLE_COLOR := Color(0.95, 0.45, 0.35)
+const NO_TARGET_COLOR := Color(1, 0.96, 0.88, 0.6)
 
 const FLASH_ALPHA = 1.0
 const FLASH_TIME = 0.5
@@ -34,9 +43,11 @@ var max_health: int = DEFAULT_MAX_HEALTH
 
 var _slots: Array[ItemSlot] = []
 var _tools: Array = []
+var _hand: Node = null
 var _last_health := -1.0
 var _flash_enabled := false
 var _flash_tween: Tween
+var _goal_reached := false
 
 @onready var _health_bar: ProgressBar = %HealthBar
 @onready var _health_label: Label = %HealthLabel
@@ -46,6 +57,8 @@ var _flash_tween: Tween
 @onready var _item_slots: HBoxContainer = %ItemSlots
 @onready var _selected_item_label: Label = %SelectedItemLabel
 @onready var _damage_flash: Control = %DamageFlash
+@onready var _target_label: Label = %TargetLabel
+@onready var _action_label: Label = %ActionLabel
 
 
 func _ready() -> void:
@@ -61,6 +74,7 @@ func _ready() -> void:
 
 	if hand:
 		_tools = hand.tools
+		_hand = hand
 
 	# Hand can hold more tools than the default slot count
 	for i in maxi(slot_count, _tools.size()):
@@ -79,6 +93,11 @@ func _ready() -> void:
 	# Health set during the first frame (e.g. a save load) should not flash
 	await get_tree().process_frame
 	_flash_enabled = true
+
+
+func _process(_delta: float) -> void:
+	_update_target()
+	_update_cooldowns()
 
 
 # Team entry points, wired in scene_03.tscn
@@ -135,6 +154,10 @@ func set_fill_percentage(percentage: float) -> void:
 	_fill_label.text = "Hole Filled: %d%%" % floori(percentage)
 
 	var won := percentage >= win_fill_percentage
+	if won and not _goal_reached:
+		fill_goal_reached.emit(floori(percentage))
+	_goal_reached = won
+
 	_set_bar_color(_fill_bar, FILL_WIN_COLOR if won else FILL_COLOR)
 	_fill_label.add_theme_color_override("font_color", FILL_WIN_COLOR if won else TEXT_COLOR)
 
@@ -202,6 +225,46 @@ func _load_player(hand: Node) -> void:
 		select_slot(hand.current_tool_index)
 
 	set_health(player.health, max_health)
+
+
+# Slots follow Hand's tool order, so slot i shows tool i's cooldown
+func _update_cooldowns() -> void:
+	if _hand == null:
+		return
+
+	for i in mini(_slots.size(), _tools.size()):
+		_slots[i].set_cooldown(_hand.get_cooldown_ratio(i))
+
+
+# Names what the screen center points at and what the tool in hand would do
+func _update_target() -> void:
+	if _hand == null:
+		return
+
+	var target: Dictionary = _hand.get_target()
+
+	if target.is_empty():
+		_target_label.text = "Nothing in reach"
+		_target_label.add_theme_color_override("font_color", NO_TARGET_COLOR)
+	else:
+		_target_label.text = Tool.get_target_name(target.collider)
+		_target_label.add_theme_color_override("font_color", TEXT_COLOR)
+
+	var held: Tool = _hand.get_current_tool()
+
+	if held == null:
+		_action_label.text = ""
+		return
+
+	var action := held.get_action(target)
+	var tool_name := str(held.name).capitalize()
+
+	if action:
+		_action_label.text = "%s: %s" % [tool_name, action]
+		_action_label.add_theme_color_override("font_color", USABLE_COLOR)
+	else:
+		_action_label.text = "%s: Can't Use" % tool_name
+		_action_label.add_theme_color_override("font_color", UNUSABLE_COLOR)
 
 
 func _update_selected_item_label() -> void:

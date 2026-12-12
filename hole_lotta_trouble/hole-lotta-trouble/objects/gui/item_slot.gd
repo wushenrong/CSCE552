@@ -13,6 +13,8 @@ var item_name := ""
 
 @onready var _icon: TextureRect = $Icon
 @onready var _name_label: Label = $NameLabel
+# Dark cover that drains from top to bottom while the tool cools down
+@onready var _cooldown_cover: Control = $Cooldown/Cover
 
 
 func _ready() -> void:
@@ -39,3 +41,9 @@ func set_selected(selected: bool) -> void:
 	# Containers reset scale, so the selected slot grows through its min size
 	custom_minimum_size = SELECTED_SIZE if selected else NORMAL_SIZE
 	modulate = Color.WHITE if selected else DIM_COLOR
+
+
+# 1 covers the whole icon, 0 hides the cover
+func set_cooldown(ratio: float) -> void:
+	_cooldown_cover.visible = ratio > 0.0
+	_cooldown_cover.anchor_top = 1.0 - clampf(ratio, 0.0, 1.0)

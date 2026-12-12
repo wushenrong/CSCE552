@@ -1,6 +1,8 @@
 extends Hazard
 
 const MINIMUM_IMPULSE_SQUARED = 16
+# Origin is at the barrel's base, the blast starts from its middle
+const CENTER_HEIGHT = 0.75
 
 @onready var explosion_radius: Area3D = $ExplosionRadius
 
@@ -19,6 +21,10 @@ func explode():
 	var explosion_sfx = preload("res://objects/game/hazards/explosion_sfx.tscn").instantiate()
 	get_tree().root.add_child(explosion_sfx)
 	explosion_sfx.play_sfx(position)
+
+	var explosion_vfx = preload("res://objects/game/hazards/explosion_vfx.tscn").instantiate()
+	get_tree().root.add_child(explosion_vfx)
+	explosion_vfx.play(global_position + Vector3.UP * CENTER_HEIGHT)
 
 	var in_explosion = explosion_radius.get_overlapping_bodies()
 

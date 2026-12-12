@@ -427,3 +427,62 @@ func update_fill_percentage() -> void:
 		var displayed_percent = calculate_fill_percentage() * 2.5
 		displayed_percent = minf(displayed_percent, 100.0)
 		hud.set_hole_fill_percent_label(int(displayed_percent))
+
+# Save data for the placed fill: each region's heights, footprint and the cave
+# outline it is clipped to, as plain number arrays so it fits in JSON
+func get_save_data() -> Array:
+	var data := []
+
+	for region in fill_regions:
+		var polygons := []
+		for polygon in region["polygons"]:
+			polygons.append(_flatten(polygon))
+
+		data.append({
+			"base_height": region["base_height"],
+			"top_height": region["top_height"],
+			"boundary": _flatten(region["boundary"]),
+			"polygons": polygons,
+		})
+
+	return data
+
+
+# Rebuilds the fill mesh and its collision from get_save_data's output
+func load_save_data(data: Array) -> void:
+	fill_regions.clear()
+
+	for entry in data:
+		# Only a hand-edited save has a broken region, it is skipped then
+		if not entry is Dictionary or not entry.get("polygons") is Array:
+			continue
+
+		var polygons := []
+		for flat in entry["polygons"]:
+			if flat is Array:
+				polygons.append(_unflatten(flat))
+
+		fill_regions.append({
+			"base_height": float(entry.get("base_height", 0.0)),
+			"top_height": float(entry.get("top_height", 0.0)),
+			"boundary": _unflatten(entry.get("boundary", [])),
+			"polygons": polygons,
+		})
+
+	rebuild_fill()
+	update_fill_percentage()
+
+
+func _flatten(polygon: PackedVector2Array) -> Array:
+	var flat := []
+	for point in polygon:
+		flat.append(point.x)
+		flat.append(point.y)
+	return flat
+
+
+func _unflatten(flat: Array) -> PackedVector2Array:
+	var polygon := PackedVector2Array()
+	for i in range(0, flat.size() - 1, 2):
+		polygon.append(Vector2(float(flat[i]), float(flat[i + 1])))
+	return polygon

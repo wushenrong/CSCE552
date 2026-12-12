@@ -4,6 +4,10 @@ extends MeshInstance3D
 @export var scoop_radius: float = 0.6
 @export var scoop_depth: float = 0.3
 
+# Every scoop as world position and normal, in order. Digging always starts from
+# the imported mesh, so a save replays these to get the same shape back
+var dig_history: Array = []
+
 
 func _ready() -> void:
 	if mesh is ArrayMesh:
@@ -42,6 +46,16 @@ func dig(world_position: Vector3, world_normal: Vector3) -> void:
 		print("Terrain: Could not find CollisionShape3D at ", get_path())
 		return
 
+	_scoop(world_position, world_normal)
+	dig_history.append([world_position, world_normal])
+	update_collision()
+
+	print("Terrain: Scoop created at ", world_position)
+
+
+# Pushes the vertices around the hit inward. Collision is left to the caller,
+# so a save can replay many scoops and build it once
+func _scoop(world_position: Vector3, world_normal: Vector3) -> void:
 	var local_position = to_local(world_position)
 	var local_normal = global_transform.basis.inverse() * world_normal
 	local_normal = local_normal.normalized()
@@ -76,6 +90,29 @@ func dig(world_position: Vector3, world_normal: Vector3) -> void:
 		)
 
 	mesh = updated_mesh
-	update_collision()
 
-	print("Terrain: Scoop created at ", world_position)
+
+# Flat numbers per scoop (position xyz, normal xyz) so the save stays plain JSON
+func get_save_data() -> Array:
+	var data := []
+
+	for scoop in dig_history:
+		var pos: Vector3 = scoop[0]
+		var normal: Vector3 = scoop[1]
+		data.append_array([pos.x, pos.y, pos.z, normal.x, normal.y, normal.z])
+
+	return data
+
+
+# Replays a saved dig history on the untouched mesh, then builds collision once
+func load_save_data(data: Array) -> void:
+	if not mesh is ArrayMesh:
+		return
+
+	for i in range(0, data.size() - 5, 6):
+		var pos := Vector3(float(data[i]), float(data[i + 1]), float(data[i + 2]))
+		var normal := Vector3(float(data[i + 3]), float(data[i + 4]), float(data[i + 5]))
+		_scoop(pos, normal)
+		dig_history.append([pos, normal])
+
+	update_collision()

@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cbhf6vim3132y" path="res://scenes/scene_02.gd" id="1_cd7om"]
 [ext_resource type="PackedScene" uid="uid://drmuo0uqm3vjb" path="res://objects/gui/volume_settings.tscn" id="1_lj1yu"]
+[ext_resource type="Texture2D" uid="uid://d30cois6tbgl2" path="res://assets/gui/menu/banner.png" id="m_banner"]
+[ext_resource type="Texture2D" uid="uid://cvhs6vs2rpqaw" path="res://assets/gui/menu/panel_frame.png" id="m_frame"]
+[ext_resource type="Script" uid="uid://mdq8v8webjhx" path="res://objects/gui/menu_frame.gd" id="m_frame_script"]
+[ext_resource type="Texture2D" uid="uid://dks3rcyfyk4e7" path="res://assets/gui/menu/pattern_stripes.png" id="m_pattern"]
 
 [node name="SettingsMenu" type="Control" unique_id=961393582]
 process_mode = 3
@@ -20,18 +24,58 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+color = Color(0.17, 0.11, 0.07, 1)
+
+[node name="Pattern" type="TextureRect" parent="." unique_id=88441761]
+modulate = Color(1, 0.85, 0.6, 0.12)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("m_pattern")
+stretch_mode = 1
+
+[node name="TitleBanner" type="TextureRect" parent="." unique_id=330532454]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 54.0
+offset_right = 450.0
+offset_bottom = 279.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("m_banner")
+expand_mode = 1
 
 [node name="SettingsLabel" type="Label" parent="." unique_id=12505127]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 300.0
+offset_left = 536.0
+offset_top = 101.0
+offset_right = -535.0
+offset_bottom = 224.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 128
+theme_override_font_sizes/font_size = 56
 text = "Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Frame" type="NinePatchRect" parent="." unique_id=1884243312 node_paths=PackedStringArray("target")]
+process_mode = 3
+layout_mode = 0
+texture = ExtResource("m_frame")
+patch_margin_left = 40
+patch_margin_top = 40
+patch_margin_right = 40
+patch_margin_bottom = 40
+script = ExtResource("m_frame_script")
+target = NodePath("../VolumeSettings")
 
 [node name="VolumeSettings" parent="." unique_id=1355200685 instance=ExtResource("1_lj1yu")]
 layout_mode = 1

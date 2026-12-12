@@ -8,9 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://cfsubq5fbkrku" path="res://assets/gui/icons/heart.png" id="6_heart"]
 [ext_resource type="Texture2D" uid="uid://dyy2mtw8y8nxu" path="res://assets/gui/icons/hole_fill.png" id="7_hole_fill"]
 [ext_resource type="Texture2D" uid="uid://dbxowkp6uy3du" path="res://assets/gui/win_star.png" id="8_star"]
-[ext_resource type="Texture2D" uid="uid://obxa77eujjfw" path="res://assets/gui/prompts/mouse_right.png" id="9_mouse"]
-[ext_resource type="Texture2D" uid="uid://dwbnydqj1sys5" path="res://assets/gui/prompts/key_f.png" id="10_key_f"]
-[ext_resource type="Texture2D" uid="uid://brlud747m6q88" path="res://assets/gui/prompts/key_escape.png" id="11_key_esc"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
 content_margin_left = 22.0
@@ -215,6 +212,34 @@ texture = ExtResource("8_star")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="TargetPanel" type="PanelContainer" parent="Root"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -32.0
+offset_top = 32.0
+offset_right = -32.0
+offset_bottom = 32.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/TargetPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="TargetLabel" type="Label" parent="Root/TargetPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nothing in reach"
+
+[node name="ActionLabel" type="Label" parent="Root/TargetPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+
 [node name="Hotbar" type="VBoxContainer" parent="Root" unique_id=36582583]
 layout_mode = 1
 anchors_preset = 7
@@ -249,77 +274,3 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 1
-
-[node name="ControlsPanel" type="PanelContainer" parent="Root" unique_id=1663353378]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -32.0
-offset_top = -32.0
-offset_right = -32.0
-offset_bottom = -32.0
-grow_horizontal = 0
-grow_vertical = 0
-mouse_filter = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Root/ControlsPanel" unique_id=219643927]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 6
-
-[node name="UseHint" type="HBoxContainer" parent="Root/ControlsPanel/VBoxContainer" unique_id=1411574601]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Icon" type="TextureRect" parent="Root/ControlsPanel/VBoxContainer/UseHint" unique_id=220035405]
-custom_minimum_size = Vector2(52, 52)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("9_mouse")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Root/ControlsPanel/VBoxContainer/UseHint" unique_id=716048567]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Use Tool"
-
-[node name="SwapHint" type="HBoxContainer" parent="Root/ControlsPanel/VBoxContainer" unique_id=453688108]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Icon" type="TextureRect" parent="Root/ControlsPanel/VBoxContainer/SwapHint" unique_id=1689211432]
-custom_minimum_size = Vector2(52, 52)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("10_key_f")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Root/ControlsPanel/VBoxContainer/SwapHint" unique_id=700224124]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Swap Tool"
-
-[node name="PauseHint" type="HBoxContainer" parent="Root/ControlsPanel/VBoxContainer" unique_id=1600970553]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Icon" type="TextureRect" parent="Root/ControlsPanel/VBoxContainer/PauseHint" unique_id=563677149]
-custom_minimum_size = Vector2(52, 52)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("11_key_esc")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Root/ControlsPanel/VBoxContainer/PauseHint" unique_id=132923743]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Pause"

@@ -2,6 +2,9 @@ extends Tool
 
 signal deposit_requested(origin: Vector3, target: Vector3)
 
+# How long a dirt clump takes to fly from the nozzle to the surface
+const FLIGHT_TIME: float = 0.3
+
 @export var camera: Camera3D
 @export var player_body: CollisionObject3D
 @export var deposit_range: float = 5.0
@@ -11,6 +14,11 @@ signal deposit_requested(origin: Vector3, target: Vector3)
 
 func _ready() -> void:
 	name = "Fill Nozzle"
+
+
+# Same check as use(): any surface in range gets a deposit request
+func get_action(target: Dictionary) -> String:
+	return "" if target.is_empty() else "Fill"
 
 
 func use(animation_player: AnimationPlayer) -> void:
@@ -50,3 +58,25 @@ func use(animation_player: AnimationPlayer) -> void:
 		return
 
 	fill_manager.add_deposit(target_position)
+
+	# Dirt landing where the nozzle points
+	$FillSFX.global_position = target_position
+	$FillSFX.play()
+	_spray_dirt(nozzle_tip.global_position, target_position)
+
+
+# Clumps fly from the tip in an arc that lands on the target, then puff there
+func _spray_dirt(origin: Vector3, target: Vector3) -> void:
+	var spray: CPUParticles3D = $SprayParticles
+	# Launch speed that cancels gravity over the flight, so the arc ends on target
+	var velocity: Vector3 = (target - origin) / FLIGHT_TIME - spray.gravity * FLIGHT_TIME / 2.0
+	spray.global_position = origin
+	spray.direction = velocity.normalized()
+	spray.initial_velocity_min = velocity.length()
+	spray.initial_velocity_max = velocity.length()
+	spray.lifetime = FLIGHT_TIME
+	spray.restart()
+
+	await get_tree().create_timer(FLIGHT_TIME, false).timeout
+	$ImpactParticles.global_position = target
+	$ImpactParticles.restart()

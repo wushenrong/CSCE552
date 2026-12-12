@@ -41,5 +41,22 @@ func use(animation_player: AnimationPlayer) -> void:
 	super(animation_player)
 
 
+# Same check as use(): only terrain meshes with a dig method can be dug
+func get_action(target: Dictionary) -> String:
+	if target.is_empty() or not target.collider is StaticBody3D:
+		return ""
+
+	var terrain = target.collider.get_parent()
+
+	if terrain is MeshInstance3D and terrain.has_method("dig"):
+		return "Dig"
+
+	# Dirt the fill nozzle placed can be dug back out
+	if target.collider.name == "ContinuousFillCollision" and terrain.has_method("dig"):
+		return "Dig"
+
+	return ""
+
+
 func _on_animation_finished(_anim_name: String) -> void:
 	$CollisionPolygon3D.set_deferred("disabled", true)
