@@ -424,4 +424,6 @@ func polygon_area(polygon: PackedVector2Array) -> float:
 
 func update_fill_percentage() -> void:
 	if hud != null and hud.has_method("set_hole_fill_percent_label"):
-		hud.set_hole_fill_percent_label(calculate_fill_percentage())
+		var displayed_percent = calculate_fill_percentage() * 2.5
+		displayed_percent = minf(displayed_percent, 100.0)
+		hud.set_hole_fill_percent_label(int(displayed_percent))
