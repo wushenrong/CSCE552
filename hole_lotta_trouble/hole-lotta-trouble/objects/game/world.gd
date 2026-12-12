@@ -4,6 +4,8 @@ const terrain_script_path = preload("res://objects/game/terrain.gd")
 
 
 func _ready() -> void:
+	print("WORLD READY - TEST")
+
 	var terrain_demo = $TerrainDemo
 
 	print("TerrainDemo found: ", terrain_demo.name)
@@ -11,6 +13,7 @@ func _ready() -> void:
 
 	_set_terrain_script(terrain_demo, "SurfaceDirt")
 	_set_terrain_script(terrain_demo, "UndergroundDirt")
+
 
 func _set_terrain_script(parent: Node, mesh_name: String) -> void:
 	print("Checking terrain mesh: ", mesh_name)

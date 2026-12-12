@@ -1,8 +1,6 @@
 extends Tool
 
-
 @onready var camera: Camera3D = get_parent().get_parent()
-
 
 @export var player_body: CollisionObject3D
 @export var dig_range: float = 5.0
@@ -26,31 +24,19 @@ func use(animation_player: AnimationPlayer) -> void:
 
 	var hit = get_world_3d().direct_space_state.intersect_ray(query)
 
-	if !hit.is_empty():
-		print("Shovel: Hit something")
-
+	if not hit.is_empty():
 		var collider = hit["collider"]
-		print("Shovel: Collider name: ", collider.name)
-		print("Shovel: Collider type: ", collider.get_class())
 
 		if collider is StaticBody3D:
 			var terrain = collider.get_parent()
 
-			print("Shovel: Parent name: ", terrain.name)
-			print("Shovel: Parent type: ", terrain.get_class())
-			print("Shovel: Parent path: ", terrain.get_path())
-			print("Shovel: Has dig method: ", terrain.has_method("dig"))
-
 			if terrain is MeshInstance3D and terrain.has_method("dig"):
-				print("Shovel: Digging at position: ", hit["position"])
 				terrain.dig(hit["position"], hit["normal"])
-			else:
-				print("Shovel: Parent is not a diggable terrain mesh")
-		else:
-			print("Shovel: Collider is not a StaticBody3D")
+			elif collider.name == "ContinuousFillCollision":
+				var fill_manager = collider.get_parent()
 
-	else:
-		print("Shovel: Nothing hit")
+				if fill_manager != null and fill_manager.has_method("dig"):
+					fill_manager.dig(hit["position"], hit["normal"])
 
 	super(animation_player)
 

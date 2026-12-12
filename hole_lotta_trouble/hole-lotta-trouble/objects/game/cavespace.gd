@@ -6,27 +6,12 @@ extends Node3D
 @export var point_merge_tolerance: float = 0.001
 
 var cave_meshes: Array[MeshInstance3D] = []
+var slice_polygons: Array[Dictionary] = []
+var target_slice_polygons: Array[Dictionary] = []
 
 
 func _ready() -> void:
-	print("CAVESPACE READY")
-	find_cave_meshes()
-
-	if cave_meshes.is_empty():
-		push_error("Could not find any Cave Space MeshInstance3D nodes")
-		return
-
-	if slice_spacing <= 0.0:
-		push_error("Slice spacing must be greater than zero")
-		return
-
-	for cave_mesh in cave_meshes:
-		if cave_mesh.mesh == null:
-			push_warning("Mesh has no resource: " + cave_mesh.name)
-
 	generate_all_slices()
-
-	print("CaveSpace: Initialization complete.")
 
 
 func find_cave_meshes() -> void:
@@ -40,18 +25,13 @@ func find_cave_meshes() -> void:
 	)
 
 	for node in found_meshes:
-		if node is MeshInstance3D:
-			if node.mesh != null:
-				cave_meshes.append(node)
-
-
-func get_triangle_count(mesh: Mesh) -> int:
-	return floori(mesh.get_faces().size() / 3.0)
+		if node is MeshInstance3D and node.mesh != null:
+			cave_meshes.append(node)
 
 
 func get_world_bounds() -> AABB:
-	var first_bounds = true
-	var combined_bounds = AABB()
+	var first_bounds := true
+	var combined_bounds := AABB()
 
 	for cave_mesh in cave_meshes:
 		var local_bounds = cave_mesh.get_aabb()
@@ -72,29 +52,34 @@ func get_world_bounds() -> AABB:
 
 
 func generate_all_slices() -> void:
+	find_cave_meshes()
+	slice_polygons.clear()
+	target_slice_polygons.clear()
+
+	if cave_meshes.is_empty():
+		push_error("CaveSpace: No cave mesh children found.")
+		return
+
+	if slice_spacing <= 0.0:
+		push_error("CaveSpace: Slice spacing must be greater than zero.")
+		return
+
 	var bounds = get_world_bounds()
-
-	var min_height = bounds.position.y + slice_edge_margin
+	var height = bounds.position.y + slice_edge_margin
 	var max_height = bounds.end.y - slice_edge_margin
-
-	var height = min_height
-	var slice_number = 0
+	var slice_number := 0
 
 	while height <= max_height:
-		print_horizontal_slice(height, slice_number)
-
+		generate_slice(height, slice_number)
 		height += slice_spacing
 		slice_number += 1
 
-	print("CaveSpace: Generated ", slice_number, " slices.")
+	target_slice_polygons = slice_polygons.duplicate(true)
+
+	print("CaveSpace: Generated ", slice_polygons.size(), " slice polygons.")
 
 
-func print_horizontal_slice(
-	slice_height: float,
-	slice_number: int
-) -> void:
-	var plane_y = slice_height
-
+func generate_slice(slice_height: float, slice_number: int) -> void:
 	var points: Array[Vector3] = []
 	var segments: Array[Vector2i] = []
 
@@ -107,23 +92,25 @@ func print_horizontal_slice(
 			var c = cave_mesh.to_global(faces[i + 2])
 
 			var intersections = intersect_triangle_with_plane(
-				a, b, c, plane_y
+				a, b, c, slice_height
 			)
 
-			if intersections.size() == 2:
-				var point_a = find_or_add_point(points, intersections[0])
-				var point_b = find_or_add_point(points, intersections[1])
+			if intersections.size() != 2:
+				continue
 
-				if point_a == point_b:
-					continue
+			var point_a = find_or_add_point(points, intersections[0])
+			var point_b = find_or_add_point(points, intersections[1])
 
-				var segment = Vector2i(
-					min(point_a, point_b),
-					max(point_a, point_b)
-				)
+			if point_a == point_b:
+				continue
 
-				if not segments.has(segment):
-					segments.append(segment)
+			var segment = Vector2i(
+				min(point_a, point_b),
+				max(point_a, point_b)
+			)
+
+			if not segments.has(segment):
+				segments.append(segment)
 
 	build_outlines(points, segments, slice_height, slice_number)
 
@@ -164,8 +151,7 @@ func intersect_triangle_with_plane(
 				start_distance - end_distance
 			)
 
-			var intersection = start.lerp(end, weight)
-			add_unique_point(points, intersection)
+			add_unique_point(points, start.lerp(end, weight))
 
 	if points.size() != 2:
 		points.clear()
@@ -217,8 +203,6 @@ func build_outlines(
 	for i in range(segments.size()):
 		used_segments.append(false)
 
-	var outline_number = 0
-
 	for i in range(segments.size()):
 		if used_segments[i]:
 			continue
@@ -233,14 +217,14 @@ func build_outlines(
 		]
 
 		used_segments[i] = true
-		var closed = false
+		var closed := false
 
 		while true:
 			if current_point == start_point:
 				closed = true
 				break
 
-			var next_segment_index = -1
+			var next_segment_index := -1
 
 			for connected_segment in connections[current_point]:
 				if not used_segments[connected_segment]:
@@ -260,27 +244,18 @@ func build_outlines(
 
 			outline.append(current_point)
 
-		outline_number += 1
-
 		if closed:
 			outline.pop_back()
-
-			triangulate_outline(
-				points,
-				outline,
-				slice_height,
-				slice_number
-			)
+			store_outline(points, outline, slice_height, slice_number)
 
 
-func triangulate_outline(
+func store_outline(
 	points: Array[Vector3],
 	outline: Array[int],
 	slice_height: float,
 	slice_number: int
 ) -> void:
 	if outline.size() < 3:
-		push_warning("Not enough points to triangulate slice " + str(slice_number))
 		return
 
 	var polygon := PackedVector2Array()
@@ -289,64 +264,11 @@ func triangulate_outline(
 		var point = points[point_index]
 		polygon.append(Vector2(point.x, point.z))
 
-	var triangle_indices = Geometry2D.triangulate_polygon(polygon)
-
-	if triangle_indices.is_empty():
-		push_warning("Polygon triangulation failed for slice " + str(slice_number))
+	if Geometry2D.triangulate_polygon(polygon).is_empty():
+		push_warning("CaveSpace: Could not triangulate slice " + str(slice_number))
 		return
 
-	create_slice_visualization(
-		polygon,
-		triangle_indices,
-		slice_height,
-		slice_number
-	)
-
-
-func create_slice_visualization(
-	polygon: PackedVector2Array,
-	triangle_indices: PackedInt32Array,
-	slice_height: float,
-	slice_number: int
-) -> void:
-	var vertices := PackedVector3Array()
-
-	for index in triangle_indices:
-		var point = polygon[index]
-
-		vertices.append(
-			Vector3(
-				point.x - global_position.x,
-				0.0,
-				point.y - global_position.z
-			)
-		)
-
-	var mesh := ArrayMesh.new()
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = vertices
-
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-
-	var visual := MeshInstance3D.new()
-	visual.name = "SliceVisualization_" + str(slice_number)
-	visual.mesh = mesh
-	visual.top_level = false
-
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(1.0, 0.0, 0.0, 1.0)
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.no_depth_test = true
-
-	visual.material_override = material
-
-	add_child(visual)
-
-	visual.visible = false
-
-	visual.position.y = (
-		slice_height
-		- global_position.y
-	)
+	slice_polygons.append({
+		"height": slice_height,
+		"polygon": polygon
+	})

@@ -14,20 +14,9 @@ func _ready() -> void:
 
 
 func use(animation_player: AnimationPlayer) -> void:
-	print("1. Nozzle use started")
-
 	if camera == null:
-		print("2. ERROR: Camera is not assigned")
+		push_warning("Fill Nozzle: Camera is not assigned.")
 		return
-
-	print("3. Camera assigned: ", camera.name)
-
-	if player_body == null:
-		print("4. WARNING: Player body is not assigned")
-	else:
-		print("4. Player body assigned: ", player_body.name)
-
-	print("5. Starting raycast")
 
 	var screen_center = get_viewport().get_visible_rect().size / 2.0
 	var ray_origin = camera.project_ray_origin(screen_center)
@@ -42,21 +31,22 @@ func use(animation_player: AnimationPlayer) -> void:
 	if player_body != null:
 		query.exclude = [player_body.get_rid()]
 
-	var space_state = get_world_3d().direct_space_state
-	var hit = space_state.intersect_ray(query)
-
-	print("6. Raycast completed")
+	var hit = get_world_3d().direct_space_state.intersect_ray(query)
 
 	if hit.is_empty():
-		print("7. No surface found")
+		push_warning("Fill Nozzle: Nothing was hit by the raycast.")
 		return
 
-	print("8. Surface hit: ", hit["position"])
-
-	var nozzle_origin = nozzle_tip.global_position
 	var target_position: Vector3 = hit["position"]
 
-	deposit_requested.emit(nozzle_origin, target_position)
+	var fill_manager = get_tree().root.find_child(
+		"FillManager",
+		true,
+		false
+	)
 
-	print("Nozzle origin: ", nozzle_origin)
-	print("Target position: ", target_position)
+	if fill_manager == null:
+		push_error("Fill Nozzle: FillManager was not found.")
+		return
+
+	fill_manager.add_deposit(target_position)
