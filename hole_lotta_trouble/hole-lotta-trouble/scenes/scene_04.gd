@@ -9,8 +9,8 @@ extends Control
 
 
 func _input(event: InputEvent) -> void:
-	# The SavesMenu and ControlsMenu handle ESC themselves while open
-	if $SavesMenu.visible or $ControlsMenu.visible:
+	# The SavesMenu, ControlsMenu and TutorialMenu handle ESC themselves while open
+	if $SavesMenu.visible or $ControlsMenu.visible or $TutorialMenu.visible:
 		return
 
 	if event.is_action_pressed("pause_game"):
@@ -24,6 +24,7 @@ func pause_game() -> void:
 	$VBoxContainer/SaveButton.text = save_button_text
 	_refresh_load_button()
 	$ControlsMenu.hide()
+	$TutorialMenu.hide()
 	show()
 
 
@@ -44,6 +45,10 @@ func _on_settings_button_pressed() -> void:
 
 func _on_controls_button_pressed() -> void:
 	$ControlsMenu.show()
+
+
+func _on_tutorial_button_pressed() -> void:
+	$TutorialMenu.open()
 
 
 func _on_load_save_button_pressed() -> void:

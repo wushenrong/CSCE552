@@ -5,6 +5,8 @@ extends Node3D
 @export var circle_segments: int = 32
 @export var scoop_radius: float = 0.6
 @export var scoop_depth: float = 0.3
+# The HUD shows the filled share of the cave times this, so the goal is reachable
+@export var fill_score_multiplier: float = 2.5
 
 var cave_space: Node3D
 var hud: Node
@@ -439,6 +441,36 @@ func calculate_fill_percentage() -> int:
 	)
 
 
+# Same as calculate_fill_percentage but not rounded down, so a multiplied score
+# moves one percent at a time instead of jumping by the multiplier
+func calculate_fill_fraction() -> float:
+	var total_area := 0.0
+	var filled_area := 0.0
+	var spacing: float = cave_space.slice_spacing
+
+	for slice in cave_space.target_slice_polygons:
+		total_area += polygon_area(slice["polygon"]) * spacing
+
+	for region in fill_regions:
+		var base_height: float = region["base_height"]
+		var top_height: float = region["top_height"]
+
+		for slice in cave_space.target_slice_polygons:
+			var height: float = slice["height"]
+
+			if height < base_height or height > top_height:
+				continue
+
+			for footprint in region["polygons"]:
+				for polygon in Geometry2D.intersect_polygons(footprint, slice["polygon"]):
+					filled_area += polygon_area(polygon) * spacing
+
+	if total_area <= 0.0:
+		return 0.0
+
+	return clampf(filled_area / total_area, 0.0, 1.0)
+
+
 func polygon_area(polygon: PackedVector2Array) -> float:
 	var area := 0.0
 
@@ -452,9 +484,8 @@ func polygon_area(polygon: PackedVector2Array) -> float:
 
 func update_fill_percentage() -> void:
 	if hud != null and hud.has_method("set_hole_fill_percent_label"):
-		var displayed_percent = calculate_fill_percentage() * 5.0
-		displayed_percent = minf(displayed_percent, 100.0)
-		hud.set_hole_fill_percent_label(int(displayed_percent))
+		var displayed_percent := calculate_fill_fraction() * 100.0 * fill_score_multiplier
+		hud.set_hole_fill_percent_label(minf(displayed_percent, 100.0))
 
 
 func get_save_data() -> Array:

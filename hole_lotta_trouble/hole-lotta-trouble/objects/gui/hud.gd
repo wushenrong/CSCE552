@@ -107,7 +107,7 @@ func set_health_label(health: int) -> void:
 	set_health(health, max_health)
 
 
-func set_hole_fill_percent_label(fill_percent: int) -> void:
+func set_hole_fill_percent_label(fill_percent: float) -> void:
 	set_fill_percentage(fill_percent)
 
 

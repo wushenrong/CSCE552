@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://b8tutormenu01"]
+
+[ext_resource type="Script" uid="uid://c8tutormenu01" path="res://objects/gui/tutorial_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://d30cois6tbgl2" path="res://assets/gui/menu/banner.png" id="m_banner"]
+[ext_resource type="Texture2D" uid="uid://cvhs6vs2rpqaw" path="res://assets/gui/menu/panel_frame.png" id="m_frame"]
+[ext_resource type="Script" uid="uid://mdq8v8webjhx" path="res://objects/gui/menu_frame.gd" id="m_frame_script"]
+[ext_resource type="Texture2D" uid="uid://dks3rcyfyk4e7" path="res://assets/gui/menu/pattern_stripes.png" id="m_pattern"]
+
+[node name="TutorialMenu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.17, 0.11, 0.07, 1)
+
+[node name="Pattern" type="TextureRect" parent="."]
+modulate = Color(1, 0.85, 0.6, 0.12)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("m_pattern")
+stretch_mode = 1
+
+[node name="TitleBanner" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 54.0
+offset_right = 450.0
+offset_bottom = 279.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("m_banner")
+expand_mode = 1
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 543.0
+offset_top = 104.0
+offset_right = -538.0
+offset_bottom = 214.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 56
+text = "Your Goal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Frame" type="NinePatchRect" parent="." node_paths=PackedStringArray("target")]
+process_mode = 3
+layout_mode = 0
+texture = ExtResource("m_frame")
+patch_margin_left = 40
+patch_margin_top = 40
+patch_margin_right = 40
+patch_margin_bottom = 40
+script = ExtResource("m_frame_script")
+target = NodePath("../VBoxContainer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
+offset_top = 320.0
+offset_right = 420.0
+offset_bottom = 860.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+
+[node name="Icons" type="HBoxContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="Rows" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 4
+
+[node name="BodyLabel" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(840, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Body"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PageLabel" type="Label" parent="VBoxContainer"]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Page 1 of 4"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="BackButton" type="Button" parent="VBoxContainer/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back"
+
+[node name="SkipButton" type="Button" parent="VBoxContainer/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Skip"
+
+[node name="NextButton" type="Button" parent="VBoxContainer/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Next"
+
+[connection signal="pressed" from="VBoxContainer/Buttons/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Buttons/SkipButton" to="." method="close"]
+[connection signal="pressed" from="VBoxContainer/Buttons/NextButton" to="." method="_on_next_button_pressed"]

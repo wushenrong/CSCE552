@@ -22,6 +22,7 @@ func _ready() -> void:
 	else:
 		# A new game starts where respawns do, standing on the ground
 		$Player.respawn(_spawn_position())
+		_show_intro_tutorial()
 
 
 func _input(event: InputEvent) -> void:
@@ -137,6 +138,18 @@ func _load_hazards(saved: Dictionary) -> void:
 
 func _on_player_died() -> void:
 	$DiedMessage.show_died_message()
+
+
+# New games open on the tutorial, paused so nothing happens behind it
+func _show_intro_tutorial() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	get_tree().paused = true
+	$IntroTutorial.open()
+
+
+func _on_intro_tutorial_closed() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	get_tree().paused = false
 
 
 func _on_hud_fill_goal_reached(fill_percent: int) -> void:

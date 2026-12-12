@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://6h41itbwpmxl" path="res://objects/game/kill_box.tscn" id="7_kill"]
 [ext_resource type="PackedScene" uid="uid://cbtajevgkd187" path="res://objects/game/world/border.tscn" id="8_border"]
 [ext_resource type="PackedScene" uid="uid://b7vctryscn01" path="res://scenes/scene_07.tscn" id="9_victory"]
+[ext_resource type="PackedScene" uid="uid://b8tutormenu01" path="res://objects/gui/tutorial_menu.tscn" id="10_tutorial"]
 
 [node name="GameWorld" type="Node3D" unique_id=492706145]
 script = ExtResource("1_lkbgj")
@@ -38,6 +39,10 @@ visible = false
 [node name="VictoryMessage" parent="." instance=ExtResource("9_victory")]
 visible = false
 
+[node name="IntroTutorial" parent="." instance=ExtResource("10_tutorial")]
+visible = false
+finish_text = "Start Digging"
+
 [node name="PauseMenu" parent="." unique_id=1968234638 node_paths=PackedStringArray("game_world") instance=ExtResource("3_ydii0")]
 visible = false
 game_world = NodePath("..")
@@ -51,3 +56,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22, 0)
 [connection signal="respawned" from="DiedMessage" to="." method="_on_died_message_respawned"]
 [connection signal="fill_goal_reached" from="HUD" to="." method="_on_hud_fill_goal_reached"]
 [connection signal="main_menu" from="VictoryMessage" to="." method="_on_victory_main_menu"]
+[connection signal="closed" from="IntroTutorial" to="." method="_on_intro_tutorial_closed"]
